@@ -25,8 +25,8 @@ permanent redirects, bookshelf buttons/keyboard/touch, and article-to-map
 selection with the real MapLibre worker. It substitutes only the remote basemap
 and glyph responses so those checks do not depend on a tile provider.
 
-The committed visual baselines were captured **before** the dependency upgrade
-on macOS with Chrome at 390px and 1280px. Run
+The committed visual baselines were captured on macOS with Chrome at 390px
+and 1280px. Run
 `PLAYWRIGHT_CHANNEL=chrome pnpm test:visual` on the same platform to compare the
 homepage and thoughts layouts. Screenshots are opt-in because font rasterization
 differs between operating systems; CI runs the portable behavior checks.

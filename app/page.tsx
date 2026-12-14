@@ -10,20 +10,19 @@ import { TextLink } from "@/components/text-link";
 
 export default function Home() {
   return (
-    <div className="flex justify-center items-center w-full p-8 md:h-screen font-sans lowercase">
-      <div className="flex flex-col md:grid md:grid-cols-3 gap-12 md:max-w-3xl p-12 md:p-4">
+    <div className="flex justify-center items-center w-full px-6 py-12 md:min-h-screen md:p-8 font-sans lowercase">
+      <div className="flex flex-col md:grid md:grid-cols-3 gap-10 md:gap-12 md:max-w-3xl md:p-4">
         <div className="col-span-1 flex flex-row justify-center h-full">
           <div className="flex flex-col gap-4 justify-center h-full">
-            <Panel flush className="flex flex-col items-center text-center gap-4">
-              <Image
-                src="/pfp.png"
-                alt="stamp of my name"
-                width={200}
-                height={200}
-                priority={true}
-              />
-            </Panel>
-            <Panel className="text-center">
+            <Image
+              src="/white-name-stamp.svg"
+              className="self-center p-3"
+              alt="stamp of my name"
+              width={208}
+              height={208}
+              priority={true}
+            />
+            <Panel className="text-center font-semibold">
               <ul>
                 <li><TextLink href="/thoughts" target="_self">thoughts</TextLink></li>
                 {visiblePosts.some(post => post.slug === "library") && <li><TextLink href="/thoughts/library" target="_self">library</TextLink></li>}
@@ -59,11 +58,11 @@ export default function Home() {
         </div>
         <div className="col-span-2">
           <div className="flex flex-col gap-2">
-            <PageHeading>
-              How&apos;s it going? While you&apos;re here...
+            <PageHeading className="mb-2 text-balance text-[clamp(2.125rem,5.7vw,2.875rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
+              Hey, I&apos;m Matthew Lee.
             </PageHeading>
             I&apos;m a software engineer at Figma in the curious city of San Francisco, CA, working on bringing design and code ever closer together with Figma Make.
-            <strong>I received my:</strong>
+            <strong className="font-semibold">I received my:</strong>
             <ul className="list-disc pl-5 space-y-2">
               <li>
                 MS in Computer Science at <TextLink text="Stanford University" href="https://www.stanford.edu"/>
@@ -75,13 +74,13 @@ export default function Home() {
                 formative beginnings in the San Gabriel Valley suburbs of LA
               </li>
             </ul>
-            <strong>In my free time, I love:</strong>
+            <strong className="font-semibold">In my free time, I love:</strong>
             <ul className="list-disc pl-5 space-y-2">
               <li>stargazing in the wild</li>
               <li>brewing tasty tea leaves and coffee beans for friends</li>
               <li>running to new photo spots around San Francisco (thanks Strava)</li>
             </ul>
-            <strong>Three truths and a lie! I&apos;ve side quested:</strong>
+            <strong className="font-semibold">Three truths and a lie! I&apos;ve side quested:</strong>
             <ul className="list-disc pl-5 space-y-2">
               <li>teaching CS to high schoolers in Ethiopia with <TextLink text="AddisCoder" href="https://www.addiscoder.com/"/></li>
               <li>exploring the Bay Area with my dog, <TextLink text="Momo" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"/></li>

@@ -10,7 +10,7 @@ for (const width of [390, 1280]) {
   test(`homepage and thoughts layout at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: "How's it going? While you're here..." })).toBeVisible();
+    await expect(page.getByRole('heading', { name: "Hey, I'm Matthew Lee." })).toBeVisible();
     await page.getByRole('img', { name: 'stamp of my name' }).evaluate(image => image.decode());
     if (process.env.VISUAL_CHECK) await expect(page).toHaveScreenshot(`home-${width}.png`, { fullPage: true });
     await page.getByRole('link', { name: 'thoughts', exact: true }).click();

@@ -1,9 +1,12 @@
 /* Source of truth for shared design decisions. Values are CSS colors unless noted. */
 :root {
+  color-scheme: dark;
   --color-canvas: #33507b;
   --color-text: #fff;
   --color-link: #e6f0ff;
   --color-text-muted: #d2deee;
+  --color-rule: #ffffff55;
+  --color-rule-subtle: #ffffff33;
   --font-body: var(--font-nikkei-maru), Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-editorial: Georgia, serif;

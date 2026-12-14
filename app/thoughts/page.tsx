@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ThoughtsPage() {
   return (
     <PageLayout className="mx-auto min-h-[calc(100dvh-64px)] max-w-3xl px-8 py-12 font-sans lowercase md:py-16">
-      <h1 className="mb-6 text-2xl font-normal">thoughts</h1>
+      <h1 className="mb-6 text-2xl font-extrabold tracking-tight">thoughts</h1>
       <ul className="list-disc space-y-5 pl-5">
         {visiblePosts.map((post) => (
           <li key={post.slug} className="pl-1 text-lg">
