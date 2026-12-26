@@ -57,36 +57,31 @@ export default function Home() {
           </div>
         </div>
         <div className="col-span-2">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-4 text-pretty">
             <PageHeading className="mb-2 text-balance text-[clamp(2.125rem,5.7vw,2.875rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
-              Hey, I&apos;m Matthew Lee.
+              How&apos;s it going? I&apos;m Matthew!
             </PageHeading>
-            I&apos;m a software engineer at Figma in the curious city of San Francisco, CA, working on bringing design and code ever closer together with Figma Make.
-            <strong className="font-semibold">I received my:</strong>
-            <ul className="list-disc pl-5 space-y-2">
-              <li>
-                MS in Computer Science at <TextLink text="Stanford University" href="https://www.stanford.edu"/>
-              </li>
-              <li>
-                BA in Computer Science + Data Science at <TextLink text="UC Berkeley" href="https://www.berkeley.edu"/>
-              </li>
-              <li>
-                formative beginnings in the San Gabriel Valley suburbs of LA
-              </li>
-            </ul>
-            <strong className="font-semibold">In my free time, I love:</strong>
-            <ul className="list-disc pl-5 space-y-2">
-              <li>stargazing in the wild</li>
-              <li>brewing tasty tea leaves and coffee beans for friends</li>
-              <li>running to new photo spots around San Francisco (thanks Strava)</li>
-            </ul>
-            <strong className="font-semibold">Three truths and a lie! I&apos;ve side quested:</strong>
-            <ul className="list-disc pl-5 space-y-2">
-              <li>teaching CS to high schoolers in Ethiopia with <TextLink text="AddisCoder" href="https://www.addiscoder.com/"/></li>
-              <li>exploring the Bay Area with my dog, <TextLink text="Momo" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"/></li>
-              <li>interviewing with the SF Chronicle about my <TextLink text="food influencing" href="https://www.sfchronicle.com/food/article/beli-restaurants-bay-area-app-20772802.php"/> </li>
-              <li>directing Berkeley&apos;s flagship hackathon, <TextLink text="Cal Hacks" href="https://hackberkeley.org"/></li>
-            </ul>
+            <p>
+              I&apos;m an engineer in SF working on <TextLink href="https://figma.com/make">Figma Make</TextLink>,
+              where I build and evaluate coding agents for product design.
+            </p>
+            <p>
+              More broadly, I&apos;m interested in how we can use AI to accelerate engineering R&amp;D
+              and drive material progress for all.
+            </p>
+            <p>
+              I studied CS at Stanford and UC Berkeley, where I researched how people{" "}
+              <TextLink href="https://doi.org/10.1145/3563657.3596138">make sense of prompting</TextLink> and{" "}
+              <TextLink href="https://doi.org/10.1145/3613904.3642217">work with LLM-based writing tools</TextLink>.
+            </p>
+            <p>
+              Previously, I directed <TextLink href="https://hackberkeley.org/">Cal Hacks</TextLink>,
+              taught CS to high schoolers in Ethiopia with <TextLink href="https://www.addiscoder.com/">AddisCoder</TextLink>,
+              and chatted with the{" "}
+              <TextLink href="https://www.sfchronicle.com/food/article/beli-restaurants-bay-area-app-20772802.php">SF Chronicle</TextLink>{" "}
+              about my Beli habits.
+            </p>
+            <p>In my free time, I love skiing and brewing tasty teas and coffee for friends.</p>
           </div>
         </div>
       </div>
