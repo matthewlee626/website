@@ -48,13 +48,14 @@ export default function Home() {
           <TextLink href="https://doi.org/10.1145/3613904.3642217">work with LLM-based writing tools</TextLink>.
         </p>
         <p>
-          Previously, I directed <TextLink href="https://hackberkeley.org/">Cal Hacks</TextLink>,
-          taught CS to high schoolers in Ethiopia with <TextLink href="https://www.addiscoder.com/">AddisCoder</TextLink>,
-          and chatted with the{" "}
-          <TextLink href="https://www.sfchronicle.com/food/article/beli-restaurants-bay-area-app-20772802.php">SF Chronicle</TextLink>{" "}
-          about my Beli habits.
+          Previously, I was an executive director at <TextLink href="https://hackberkeley.org/">Cal Hacks</TextLink>{" "}
+          (Berkeley&apos;s hackathon) and taught CS at <TextLink href="https://www.addiscoder.com/">AddisCoder</TextLink> in Ethiopia.
         </p>
-        <p>In my free time, I love skiing and brewing tasty teas and coffee for friends.</p>
+        <p>
+          In my free time, I love skiing, <TextLink href="/thoughts/library" target="_self">reading</TextLink>{" "}
+          (international relations, sci-fi, and manga), and{" "}
+          <TextLink href="https://www.sfchronicle.com/food/article/beli-restaurants-bay-area-app-20772802.php">writing about food</TextLink>.
+        </p>
       </div>
       <nav aria-label="Social profiles" className="mt-7 flex gap-1 border-t border-white/25 pt-3">
         {profiles.map(({ name, href, Icon }) => (
