@@ -36,8 +36,6 @@ TypeScript 6 compatibility API for ESLint and Next's API-based tooling. Tests lo
 TypeScript/TSX modules with `tsx`, without compiler API shims. See Microsoft's
 [side-by-side migration guidance](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0).
 
-Known upstream limitations after the October 2026 refresh: three ESLint plugins
-bundled by `eslint-config-next` still declare ESLint 9 peer ranges, although this
-site's lint passes with ESLint 10.13.0. `pnpm audit` also reports one unpatched
-`braces` advisory through Next's development-only lint plugin; production
-dependencies have no reported advisories. Do not suppress those checks.
+Three ESLint plugins included by `eslint-config-next` still declare peer ranges
+ending at ESLint 9. Keep those warnings visible and run `pnpm lint` when
+updating the toolchain. Run `pnpm audit` to check the current lockfile.
