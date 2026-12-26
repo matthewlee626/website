@@ -35,8 +35,8 @@ export default function Home() {
           where I build and evaluate coding agents for product design.
         </p>
         <p>
-          More broadly, I&apos;m interested in how we can use AI to accelerate engineering R&amp;D
-          and drive material progress for all.
+          More broadly, I&apos;m interested in how humans and AI can work together to
+          accelerate engineering R&amp;D and drive material progress for humanity.
         </p>
         <p>
           I studied CS at Stanford and UC Berkeley, where I researched how people{" "}
@@ -50,7 +50,7 @@ export default function Home() {
         <p>
           In my free time, I love skiing, <TextLink href="/thoughts/library" target="_self">reading</TextLink>{" "}
           (<abbr className="uppercase no-underline" title="International relations">IR</abbr>, sci-fi, and manga), and{" "}
-          <TextLink href="https://www.sfchronicle.com/food/article/beli-restaurants-bay-area-app-20772802.php">writing about food</TextLink>.
+          <TextLink href="https://www.sfchronicle.com/food/article/beli-restaurants-bay-area-app-20772802.php">yapping about food</TextLink>.
         </p>
       </div>
       <nav aria-label="Social profiles" className="mt-7 flex gap-1 border-t border-white/25 pt-3">
