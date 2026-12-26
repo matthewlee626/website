@@ -53,7 +53,7 @@ export default function Home() {
         </p>
         <p>
           In my free time, I love skiing, <TextLink href="/thoughts/library" target="_self">reading</TextLink>{" "}
-          (international relations, sci-fi, and manga), and{" "}
+          (<abbr className="uppercase no-underline" title="International relations">IR</abbr>, sci-fi, and manga), and{" "}
           <TextLink href="https://www.sfchronicle.com/food/article/beli-restaurants-bay-area-app-20772802.php">writing about food</TextLink>.
         </p>
       </div>
