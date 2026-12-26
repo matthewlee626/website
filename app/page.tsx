@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { GitHubLogoIcon, LinkedInLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";
-import { visiblePosts } from "@/app/thoughts/posts";
 import { TextLink } from "@/components/text-link";
 import { PageHeading } from "@/components/ui/page-heading";
 
@@ -23,11 +22,8 @@ export default function Home() {
           className="-ml-0.5 w-14 sm:w-[68px]"
           priority
         />
-        <nav aria-label="Explore" className="flex items-center gap-6 font-semibold">
+        <nav aria-label="Explore" className="flex items-center font-semibold">
           <Link className="py-3 underline-offset-4 hover:underline" href="/thoughts">thoughts</Link>
-          {visiblePosts.some(post => post.slug === "library") && (
-            <Link className="py-3 underline-offset-4 hover:underline" href="/thoughts/library">library</Link>
-          )}
         </nav>
       </header>
       <PageHeading className="mb-6 text-balance text-[clamp(2rem,7vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">
