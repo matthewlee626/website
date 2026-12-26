@@ -12,7 +12,7 @@ export const posts: ThoughtPost[] = [
     description: "the imperial capital has much to see",
   },
   {
-    visible: true,
+    visible: false,
     slug: "library",
     writtenOn: "2026-08-26",
     title: "library",

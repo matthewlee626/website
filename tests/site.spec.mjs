@@ -11,12 +11,14 @@ for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await expect(page.getByRole('heading', { name: "How's it going? I'm Matthew!" })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'reading', exact: true })).toHaveAttribute('href', '/thoughts/library');
     await page.getByRole('img', { name: 'stamp of my name' }).evaluate(image => image.decode());
     if (process.env.VISUAL_CHECK) await expect(page).toHaveScreenshot(`home-${width}.png`, { fullPage: true });
     await page.getByRole('link', { name: 'thoughts', exact: true }).click();
     await expect(page).toHaveURL('/thoughts');
     await expect(page.getByRole('link', { name: 'beijing travel notes', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'japan travel notes', exact: true })).toBeVisible();
+    await expect(page.locator('a[href="/thoughts/library"]')).toHaveCount(0);
     if (process.env.VISUAL_CHECK) await expect(page).toHaveScreenshot(`thoughts-${width}.png`, { fullPage: true });
   });
 }
