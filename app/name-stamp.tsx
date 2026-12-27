@@ -75,15 +75,7 @@ export function NameStamp() {
       >
         <Image src="/white-name-stamp.svg" alt="stamp of my name" width={68} height={68} priority />
       </button>
-      {active && (
-        <>
-          <span role="status" className={styles.hint}>
-            <span className="pointer-coarse:hidden">click anywhere · esc to clear</span>
-            <span className="hidden pointer-coarse:inline">tap anywhere · tap seal to clear</span>
-          </span>
-          <InkLayer onClear={() => setActive(false)} />
-        </>
-      )}
+      {active && <InkLayer onClear={() => setActive(false)} />}
     </>
   );
 }
