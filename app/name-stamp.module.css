@@ -14,7 +14,6 @@
 .seal {
   position: relative;
   z-index: 2;
-  margin-left: -2px;
   cursor: pointer;
   flex-shrink: 0;
 }

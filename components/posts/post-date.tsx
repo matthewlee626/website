@@ -4,9 +4,16 @@ const formatter = new Intl.DateTimeFormat("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
 });
 
-export function PostDate({ date }: { date?: string }) {
+const monthFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short", year: "numeric", timeZone: "UTC",
+});
+
+export function PostDate({ date, monthOnly = false }: { date?: string; monthOnly?: boolean }) {
   if (!date) return null;
-  return <time className={styles.date} dateTime={date}>
-    {formatter.format(new Date(`${date}T00:00:00Z`))}
-  </time>;
+  const format = monthOnly ? monthFormatter : formatter;
+  return (
+    <time className={monthOnly ? "shrink-0 text-sm leading-normal text-muted-foreground" : styles.date} dateTime={date}>
+      {format.format(new Date(`${date}T00:00:00Z`))}
+    </time>
+  );
 }

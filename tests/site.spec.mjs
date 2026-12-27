@@ -12,10 +12,16 @@ for (const width of [390, 1280]) {
     await page.goto('/');
     await expect(page.getByRole('heading', { name: "How's it going? I'm Matthew!" })).toBeVisible();
     await expect(page.getByRole('link', { name: 'reading', exact: true })).toHaveAttribute('href', '/thoughts/library');
+    await expect(page.locator('header nav a')).toHaveCount(3);
+    const recent = page.getByRole('region', { name: 'thoughts' });
+    const recentLinks = await recent.locator('li a').evaluateAll(links => links.map(link => link.pathname));
+    await expect(recent.locator('time').first()).toHaveText(/^[A-Z][a-z]{2} \d{4}$/);
     await page.getByRole('img', { name: 'stamp of my name' }).evaluate(image => image.decode());
     if (process.env.VISUAL_CHECK) await expect(page).toHaveScreenshot(`home-${width}.png`, { fullPage: true });
-    await page.getByRole('link', { name: 'thoughts', exact: true }).click();
+    await page.getByRole('link', { name: 'view all thoughts', exact: true }).click();
     await expect(page).toHaveURL('/thoughts');
+    const archiveLinks = await page.locator('main li a').evaluateAll(links => links.map(link => link.pathname));
+    expect(recentLinks).toEqual(archiveLinks.slice(0, 3));
     await expect(page.getByRole('link', { name: 'beijing travel notes', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'japan travel notes', exact: true })).toBeVisible();
     await expect(page.locator('a[href="/thoughts/library"]')).toHaveCount(0);
@@ -46,7 +52,7 @@ test('the seal stamps across the page until Escape restores navigation', async (
   await page.keyboard.press('Escape');
   await expect(ink).toHaveCount(0);
   await expect(seal).toHaveAttribute('aria-pressed', 'false');
-  await page.getByRole('link', { name: 'thoughts', exact: true }).click();
+  await page.getByRole('link', { name: 'view all thoughts', exact: true }).click();
   await expect(page).toHaveURL('/thoughts');
 });
 
