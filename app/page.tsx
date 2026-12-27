@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { NameStamp } from "./name-stamp";
 import Link from "next/link";
 import { GitHubLogoIcon, LinkedInLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";
 import { TextLink } from "@/components/text-link";
@@ -12,24 +12,17 @@ const profiles = [
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-svh max-w-[39rem] flex-col justify-center px-6 py-8 lowercase sm:px-10 sm:py-14">
-      <header className="mb-9 flex items-center justify-between sm:mb-12">
-        <Image
-          src="/white-name-stamp.svg"
-          alt="stamp of my name"
-          width={68}
-          height={68}
-          className="-ml-0.5 w-14 sm:w-[68px]"
-          priority
-        />
+    <main className="relative flex min-h-svh flex-col items-center justify-center px-6 py-8 lowercase sm:px-10 sm:py-14">
+      <header className="mb-9 flex w-full max-w-[34rem] items-center justify-between sm:mb-12">
+        <NameStamp />
         <nav aria-label="Explore" className="flex items-center font-semibold">
           <Link className="py-3 underline-offset-4 hover:underline" href="/thoughts">thoughts</Link>
         </nav>
       </header>
-      <PageHeading className="mb-6 text-balance text-[clamp(2rem,7vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">
+      <PageHeading className="mb-6 w-full max-w-[34rem] text-balance text-[clamp(2rem,7vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">
         How&apos;s it going? I&apos;m Matthew!
       </PageHeading>
-      <div className="flex flex-col gap-4 text-pretty leading-[1.55] sm:text-[1.0625rem] [&_a]:underline-offset-3 [&_a]:decoration-white/45 [&_a:hover]:decoration-white">
+      <div className="flex w-full max-w-[34rem] flex-col gap-4 text-pretty leading-[1.55] sm:text-[1.0625rem] [&_a]:underline-offset-3 [&_a]:decoration-white/45 [&_a:hover]:decoration-white">
         <p>
           I&apos;m an engineer in SF working on <TextLink href="https://figma.com/make">Figma Make</TextLink>,
           where I build and evaluate coding agents for product design.
@@ -49,11 +42,11 @@ export default function Home() {
         </p>
         <p>
           In my free time, I love skiing, <TextLink href="/thoughts/library" target="_self">reading</TextLink>{" "}
-          (<abbr className="uppercase no-underline" title="International relations">IR</abbr>, sci-fi, and manga), and{" "}
+          (design, political economy, and sci-fi), and{" "}
           <TextLink href="https://www.sfchronicle.com/food/article/beli-restaurants-bay-area-app-20772802.php">yapping about food</TextLink>.
         </p>
       </div>
-      <nav aria-label="Social profiles" className="mt-7 flex gap-1 border-t border-white/25 pt-3">
+      <nav aria-label="Social profiles" className="mt-7 flex w-full max-w-[34rem] gap-1 border-t border-white/25 pt-3">
         {profiles.map(({ name, href, Icon }) => (
           <Link
             key={name}

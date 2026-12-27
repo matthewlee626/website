@@ -23,6 +23,37 @@ for (const width of [390, 1280]) {
   });
 }
 
+test('the seal stamps across the page until Escape restores navigation', async ({ page }) => {
+  await page.goto('/');
+  const seal = page.getByRole('button', { name: 'Stamp mode' });
+  await seal.click();
+  await expect(seal).toHaveAttribute('aria-pressed', 'true');
+  const ink = page.locator('header [aria-hidden="true"] > span');
+  await page.mouse.move(80, 130);
+  await expect(ink.last()).toBeVisible();
+  await page.mouse.click(80, 130);
+  await page.mouse.click(320, 400);
+  await expect(ink.filter({ visible: true })).toHaveCount(2);
+  await page.keyboard.press('Escape');
+  await expect(ink).toHaveCount(0);
+  await expect(seal).toHaveAttribute('aria-pressed', 'false');
+  await page.getByRole('link', { name: 'thoughts', exact: true }).click();
+  await expect(page).toHaveURL('/thoughts');
+});
+
+test('tapping the seal again clears stamps on touch screens', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  await page.goto('/');
+  const seal = page.getByRole('button', { name: 'Stamp mode' });
+  await seal.tap();
+  await page.touchscreen.tap(260, 350);
+  const marks = page.locator('header [aria-hidden="true"] > span:visible');
+  await expect(marks).toHaveCount(1);
+  await seal.tap();
+  await expect(marks).toHaveCount(0);
+  await page.close();
+});
+
 test('legacy URLs retain permanent redirects', async ({ request }) => {
   for (const [from, to] of [
     ['/blogs/japan', '/thoughts/japan'], ['/blog/beijing', '/thoughts/beijing'],

@@ -1,0 +1,76 @@
+.seal {
+  position: relative;
+  z-index: 2;
+  width: 56px;
+  margin-left: -2px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@media (min-width: 40rem) {
+  .seal { width: 68px; }
+}
+
+.seal[aria-pressed="true"] img { opacity: 0; }
+
+.seal[aria-pressed="true"]::after,
+.impression,
+.cursor {
+  background-color: #ff563b;
+  mask: url("/white-name-stamp.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.seal[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.hint {
+  flex: 1;
+  margin-inline: 1rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  z-index: 1;
+  cursor: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cursor,
+.impression {
+  position: absolute;
+  width: clamp(58px, 9vw, 80px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transform-origin: 0 0;
+}
+
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: .72;
+}
+
+.impression { opacity: .94; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .seal:active { transform: scale(.93); }
+  .impression { animation: press 160ms ease-out; }
+}
+
+@keyframes press {
+  from { scale: 1.16; opacity: .7; }
+  55% { scale: .96; opacity: 1; }
+  to { scale: 1; }
+}
