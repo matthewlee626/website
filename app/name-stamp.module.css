@@ -14,7 +14,7 @@
 .seal[aria-pressed="true"] img { opacity: 0; }
 
 .seal[aria-pressed="true"]::after,
-.impression,
+.impression:empty,
 .cursor {
   background-color: #ff563b;
   mask: url("/white-name-stamp.svg") center / contain no-repeat;
@@ -54,15 +54,47 @@
   opacity: .72;
 }
 
-.impression { opacity: .94; }
+.impression { pointer-events: none; }
+.impression canvas { width: 100%; height: 100%; }
+
+.paper[data-mode="clearing"] {
+  pointer-events: none;
+}
+
+.seal[data-mode="clearing"] {
+  animation: rebound 320ms ease-out;
+}
+
+.paper[data-mode="clearing"] .impression {
+  animation: pop 220ms ease-in both;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .seal:active { transform: scale(.93); }
-  .impression { animation: press 160ms ease-out; }
+  .impression { animation: press 240ms ease-out; }
 }
 
 @keyframes press {
-  from { scale: 1.16; opacity: .7; }
-  55% { scale: .96; opacity: 1; }
+  from { scale: 1.32; opacity: .45; }
+  35% { scale: .9; opacity: 1; }
+  65% { scale: 1.045; }
   to { scale: 1; }
+}
+
+@keyframes pop {
+  from { scale: 1; }
+  42% { scale: 1.18; opacity: 1; }
+  to { scale: .35; opacity: 0; }
+}
+
+@keyframes rebound {
+  from { transform: scale(.88); }
+  42% { transform: scale(1.14) rotate(-4deg); }
+  72% { transform: scale(.97) rotate(1deg); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper[data-mode="clearing"] { display: none; }
+  .seal[data-mode="clearing"] { animation-duration: 1ms; }
 }

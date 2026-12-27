@@ -32,8 +32,14 @@ test('the seal stamps across the page until Escape restores navigation', async (
   await page.mouse.move(80, 130);
   await expect(ink.last()).toBeVisible();
   await page.mouse.click(80, 130);
+  const prints = page.locator('header canvas');
+  const firstImpression = await prints.first().evaluate(canvas => canvas.toDataURL());
   await page.mouse.click(320, 400);
   await expect(ink.filter({ visible: true })).toHaveCount(2);
+  await expect(prints).toHaveCount(2);
+  const [unchanged, distinct] = await prints.evaluateAll(([first, second], original) =>
+    [first.toDataURL() === original, second.toDataURL() !== original], firstImpression);
+  expect(unchanged && distinct).toBe(true);
   await page.keyboard.press('Escape');
   await expect(ink).toHaveCount(0);
   await expect(seal).toHaveAttribute('aria-pressed', 'false');
@@ -52,6 +58,17 @@ test('tapping the seal again clears stamps on touch screens', async ({ browser, 
   await seal.tap();
   await expect(marks).toHaveCount(0);
   await page.close();
+});
+
+test('reduced motion skips the stamp bounce and still clears the ink', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Stamp mode' }).click();
+  await page.mouse.click(200, 200);
+  await expect(page.locator('header canvas')).toHaveCount(1);
+  await expect(page.locator('header [aria-hidden="true"] > span').first()).toHaveCSS('animation-name', 'none');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('header canvas')).toHaveCount(0);
 });
 
 test('legacy URLs retain permanent redirects', async ({ request }) => {
