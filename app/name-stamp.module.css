@@ -1,14 +1,22 @@
-.seal {
-  position: relative;
-  z-index: 2;
+.seal,
+.cursor,
+.impression {
   width: 56px;
-  margin-left: -2px;
-  cursor: pointer;
-  flex-shrink: 0;
+  aspect-ratio: 1;
 }
 
 @media (min-width: 40rem) {
-  .seal { width: 68px; }
+  .seal,
+  .cursor,
+  .impression { width: 68px; }
+}
+
+.seal {
+  position: relative;
+  z-index: 2;
+  margin-left: -2px;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .seal[aria-pressed="true"] img { opacity: 0; }
@@ -41,8 +49,6 @@
 .cursor,
 .impression {
   position: absolute;
-  width: clamp(58px, 9vw, 80px);
-  aspect-ratio: 1;
   transform: translate(-50%, -50%);
   transform-origin: 0 0;
 }

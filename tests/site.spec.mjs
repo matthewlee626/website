@@ -31,8 +31,11 @@ test('the seal stamps across the page until Escape restores navigation', async (
   const ink = page.locator('header [aria-hidden="true"] > span');
   await page.mouse.move(80, 130);
   await expect(ink.last()).toBeVisible();
+  const size = await seal.locator('img').evaluate(image => getComputedStyle(image).width);
+  await expect(ink.last()).toHaveCSS('width', size);
   await page.mouse.click(80, 130);
   const prints = page.locator('header canvas');
+  await expect(prints.first()).toHaveCSS('width', size);
   const firstImpression = await prints.first().evaluate(canvas => canvas.toDataURL());
   await page.mouse.click(320, 400);
   await expect(ink.filter({ visible: true })).toHaveCount(2);
@@ -55,6 +58,8 @@ test('tapping the seal again clears stamps on touch screens', async ({ browser, 
   await page.touchscreen.tap(260, 350);
   const marks = page.locator('header [aria-hidden="true"] > span:visible');
   await expect(marks).toHaveCount(1);
+  const size = await seal.locator('img').evaluate(image => getComputedStyle(image).width);
+  await expect(marks).toHaveCSS('width', size);
   await seal.tap();
   await expect(marks).toHaveCount(0);
   await page.close();
