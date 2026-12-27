@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import { postMetadata } from "../../site-metadata";
 import BeijingReader from "./beijing-reader";
-export const metadata: Metadata = { title: "beijing travel notes · matthew lee", description: "the imperial capital has much to see" };
+
+export const metadata = postMetadata("beijing");
+
 export default function BeijingPage() { return <BeijingReader />; }

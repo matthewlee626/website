@@ -1,13 +1,14 @@
 import { PostDate } from "@/components/posts/post-date";
-import type { Metadata } from "next";
+import { pageMetadata } from "../site-metadata";
 import Link from "next/link";
 import { PageLayout } from "@/components/page-layout";
 import { visiblePosts } from "@/app/thoughts/posts";
 
-export const metadata: Metadata = {
-  title: "thoughts · matthew lee",
-  description: "musings of a brief spark of being",
-};
+export const metadata = pageMetadata(
+  "/thoughts",
+  "Thoughts · Matthew Lee",
+  "My travel notes from Beijing and Japan, with interactive maps of the places I visited.",
+);
 
 export default function ThoughtsPage() {
   return (

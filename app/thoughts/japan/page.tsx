@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
+import { postMetadata } from "../../site-metadata";
 import JapanReader from "./japan-reader";
-export const metadata: Metadata = {
-  title: "japan travel notes · matthew lee",
-  description: "Personal travel notes on Tokyo, Osaka, Kyoto, and the places in between, with an interactive map.",
-};
+
+export const metadata = postMetadata("japan");
+
 export default function JapanPage() { return <JapanReader />; }

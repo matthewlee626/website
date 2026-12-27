@@ -10,8 +10,8 @@ const PPNikkeiMaru = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.matthewlee.xyz"),
   title: "matthew lee",
-  description: "Hey! You've found the metadata for my website.",
 };
 
 export default function RootLayout({

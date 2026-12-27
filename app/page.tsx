@@ -2,10 +2,13 @@ import Image from "next/image";
 import { visiblePosts } from "@/app/thoughts/posts";
 import { PostDate } from "@/components/posts/post-date";
 import { NameStamp } from "./name-stamp";
+import { pageMetadata } from "./site-metadata";
 import Link from "next/link";
 import { GitHubLogoIcon, LinkedInLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";
 import { TextLink } from "@/components/text-link";
 import { PageHeading } from "@/components/ui/page-heading";
+
+export const metadata = pageMetadata("/", "matthew lee", "hi! i'm matthew from san francisco.");
 
 const profiles = [
   { name: "LinkedIn", href: "https://www.linkedin.com/in/matthewlee626", Icon: LinkedInLogoIcon },

@@ -9,21 +9,21 @@ export const posts: ThoughtPost[] = [
     slug: "beijing",
     writtenOn: "2026-08-29",
     title: "Beijing travel notes",
-    description: "the imperial capital has much to see",
+    description: "Explore Beijing’s history, food, and neighborhoods with my travel notes and an interactive map.",
   },
   {
     visible: false,
     slug: "library",
     writtenOn: "2026-08-26",
-    title: "library",
-    description: "books are a reflection of the soul",
+    title: "Library",
+    description: "Browse my bookshelf, from design and political economy to science fiction.",
   },
   {
     visible: true,
     slug: "japan",
     writtenOn: "2026-02-21",
     title: "Japan travel notes",
-    description: "Tokyo neighborhoods, Kansai day trips, and notes on food, shopping, and shrines.",
+    description: "My notes on Tokyo neighborhoods, Kansai day trips, food, shopping, and shrines, with an interactive map.",
   },
 ];
 

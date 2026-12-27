@@ -1,5 +1,5 @@
 import { PageHeading } from "@/components/ui/page-heading";
-import type { Metadata } from "next";
+import { postMetadata } from "../site-metadata";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import allBooks from "./books.generated.json";
@@ -7,18 +7,7 @@ import physicalDimensions from "./dimensions";
 import coverEditions from "./cover-editions.json";
 import styles from "./library.module.css";
 
-const pageTitle = "library — matthew lee";
-const pageDescription = "books are a reflection of the soul";
-const canonicalUrl = "https://matthewlee.xyz/thoughts/library";
-
-export const metadata: Metadata = {
-  title: pageTitle,
-  description: pageDescription,
-  alternates: {
-    canonical: canonicalUrl,
-  },
-
-};
+export const metadata = postMetadata("library");
 
 export const dynamic = "force-dynamic";
 

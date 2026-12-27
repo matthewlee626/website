@@ -16,6 +16,11 @@
   z-index: 2;
   cursor: pointer;
   flex-shrink: 0;
+  rotate: 0deg;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .seal:hover { rotate: -5deg; }
 }
 
 .seal[aria-pressed="true"] img { opacity: 0; }
@@ -75,6 +80,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .seal { transition: rotate 90ms ease-out; }
   .seal:active { transform: scale(.93); }
   .impression { animation: press 240ms ease-out; }
 }
