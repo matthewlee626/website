@@ -19,7 +19,6 @@
 .toolbar button, .catalog button { cursor: pointer; }
 .heading, .views, .search, .table th button { display: flex; align-items: center; }
 .heading { grid-column: 1 / -1; gap: 16px; }
-.heading h1 { font-size: 1.75rem; line-height: 1.4; font-weight: 800; letter-spacing: -.025em; }
 .heading span, .table th, .grid small, .table td:nth-child(3) { color: var(--color-text-muted); font-size: 14px; }
 .views { gap: clamp(18px, 4vw, 30px); }
 .views button { height: 44px; color: var(--color-text-muted); font-size: 16px; }

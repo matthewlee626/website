@@ -69,60 +69,62 @@ export default function Library({ books, initial = 6 }: { books: ShelfBook[]; in
     shelfButton.current?.focus({ preventScroll: true });
   }
 
-  return <PageLayout className={styles.library}>
-    <header className={styles.toolbar}>
-      <div className={styles.heading}>
-        <PageHeading>library</PageHeading>
-        <span aria-live="polite">{terms.length > 0 && `${results.length} of ${books.length} books`}</span>
-      </div>
-      <div className={styles.views} role="group" aria-label="Library view">
-        {views.map(name => <button key={name} ref={name === "shelf" ? shelfButton : undefined}
-          aria-current={view === name ? "true" : undefined} onClick={() => changeView(name)}>
-          {name}
-        </button>)}
-      </div>
-      <div className={styles.search}>
-        <MagnifyingGlassIcon width={18} height={18} />
-        <input ref={input} aria-keyshortcuts="/" aria-label="Search by title or author" placeholder="search by title or author" value={query}
-          onChange={event => {
-            if (view === "shelf" && event.target.value) setView("list");
-            setQuery(event.target.value);
-            window.scrollTo(0, 0);
-          }}
-          onKeyDown={event => {
-            if (event.key === "Escape") clearSearch();
-            if (event.key === "Enter" && query.trim() && results.length) openBook(results[0]);
-          }} />
-        <button aria-label="Clear search" onClick={clearSearch}><Cross2Icon /></button>
-      </div>
-    </header>
-    <Activity mode={view === "shelf" ? "visible" : "hidden"}>
-      <Shelf key={selection.revision} books={books} initial={selection.index} />
-    </Activity>
-    {view !== "shelf" && <div className={styles.catalog}>
-      {!results.length ? <div className={styles.empty}>
-        <p>no books found</p><button onClick={() => { setQuery(""); input.current?.focus(); }}>clear search</button>
-      </div> : view === "list" ? <table className={styles.table}>
-        <thead><tr>
-          <th aria-label="Cover" />
-          {(["title", "author"] as const).map(field => <th key={field} scope="col" aria-sort={sort.field !== field ? "none" : sort.reverse ? "descending" : "ascending"}>
-            <button onClick={() => setSort({ field, reverse: sort.field === field && !sort.reverse })}>{field}
-              {sort.field === field && (sort.reverse ? <ArrowDownIcon /> : <ArrowUpIcon />)}
-            </button>
-          </th>)}
-          <th aria-label="Open on shelf" />
-        </tr></thead>
-        <tbody>{results.map(book => <tr key={book.slug}>
-          <td><Thumbnail book={book} /></td>
-          <td><button onClick={() => openBook(book)}>{book.title}</button></td>
-          <td>{book.author}</td><td><ArrowRightIcon /></td>
-        </tr>)}</tbody>
-      </table> : <div className={styles.grid}>
-        {results.map(book => <button key={book.slug} onClick={() => openBook(book)}>
-          <Thumbnail book={book} large />
-          <span>{book.title}</span><small>{book.author}</small>
-        </button>)}
+  return <PageLayout>
+    <div className={styles.library}>
+      <header className={styles.toolbar}>
+        <div className={styles.heading}>
+          <PageHeading variant="title">library</PageHeading>
+          <span aria-live="polite">{terms.length > 0 && `${results.length} of ${books.length} books`}</span>
+        </div>
+        <div className={styles.views} role="group" aria-label="Library view">
+          {views.map(name => <button key={name} ref={name === "shelf" ? shelfButton : undefined}
+            aria-current={view === name ? "true" : undefined} onClick={() => changeView(name)}>
+            {name}
+          </button>)}
+        </div>
+        <div className={styles.search}>
+          <MagnifyingGlassIcon width={18} height={18} />
+          <input ref={input} aria-keyshortcuts="/" aria-label="Search by title or author" placeholder="search by title or author" value={query}
+            onChange={event => {
+              if (view === "shelf" && event.target.value) setView("list");
+              setQuery(event.target.value);
+              window.scrollTo(0, 0);
+            }}
+            onKeyDown={event => {
+              if (event.key === "Escape") clearSearch();
+              if (event.key === "Enter" && query.trim() && results.length) openBook(results[0]);
+            }} />
+          <button aria-label="Clear search" onClick={clearSearch}><Cross2Icon /></button>
+        </div>
+      </header>
+      <Activity mode={view === "shelf" ? "visible" : "hidden"}>
+        <Shelf key={selection.revision} books={books} initial={selection.index} />
+      </Activity>
+      {view !== "shelf" && <div className={styles.catalog}>
+        {!results.length ? <div className={styles.empty}>
+          <p>no books found</p><button onClick={() => { setQuery(""); input.current?.focus(); }}>clear search</button>
+        </div> : view === "list" ? <table className={styles.table}>
+          <thead><tr>
+            <th aria-label="Cover" />
+            {(["title", "author"] as const).map(field => <th key={field} scope="col" aria-sort={sort.field !== field ? "none" : sort.reverse ? "descending" : "ascending"}>
+              <button onClick={() => setSort({ field, reverse: sort.field === field && !sort.reverse })}>{field}
+                {sort.field === field && (sort.reverse ? <ArrowDownIcon /> : <ArrowUpIcon />)}
+              </button>
+            </th>)}
+            <th aria-label="Open on shelf" />
+          </tr></thead>
+          <tbody>{results.map(book => <tr key={book.slug}>
+            <td><Thumbnail book={book} /></td>
+            <td><button onClick={() => openBook(book)}>{book.title}</button></td>
+            <td>{book.author}</td><td><ArrowRightIcon /></td>
+          </tr>)}</tbody>
+        </table> : <div className={styles.grid}>
+          {results.map(book => <button key={book.slug} onClick={() => openBook(book)}>
+            <Thumbnail book={book} large />
+            <span>{book.title}</span><small>{book.author}</small>
+          </button>)}
+        </div>}
       </div>}
-    </div>}
+    </div>
   </PageLayout>;
 }

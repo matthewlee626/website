@@ -36,10 +36,10 @@ export default function Home() {
           ))}
         </nav>
       </header>
-      <PageHeading className="mb-6 w-full max-w-[34rem] text-balance text-[clamp(2rem,7vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">
-        How&apos;s it going? I&apos;m Matthew!
-      </PageHeading>
-      <div className="flex w-full max-w-[34rem] flex-col gap-4 text-pretty leading-[1.55] sm:text-[1.0625rem] [&_a]:underline-offset-3 [&_a]:decoration-white/45 [&_a:hover]:decoration-white">
+      <div className="mb-6 w-full max-w-[34rem]">
+        <PageHeading variant="intro">How&apos;s it going? I&apos;m Matthew!</PageHeading>
+      </div>
+      <div className="flex w-full max-w-[34rem] flex-col gap-4 text-pretty leading-[1.55] sm:text-[1.0625rem]">
         <p>
           I&apos;m an engineer in SF working on <TextLink href="https://figma.com/make">Figma Make</TextLink>,
           where I build and evaluate coding agents for product design.
@@ -54,7 +54,7 @@ export default function Home() {
           <TextLink href="https://doi.org/10.1145/3613904.3642217">work with LLM-based writing tools</TextLink>.
         </p>
         <p>
-          Previously, I was an executive director at <TextLink href="https://hackberkeley.org/">Cal Hacks</TextLink>{" "}
+          During that time, I was an executive director at <TextLink href="https://hackberkeley.org/">Cal Hacks</TextLink>{" "}
           (Berkeley&apos;s hackathon) and taught CS at <TextLink href="https://www.addiscoder.com/">AddisCoder</TextLink> in Ethiopia.
         </p>
         <p>

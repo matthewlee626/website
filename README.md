@@ -20,6 +20,7 @@ Open [localhost:3000](http://localhost:3000). You don’t need any API keys. The
 - **Writing:** [app/thoughts/posts.ts](app/thoughts/posts.ts) controls which posts show up and in what order. Each post has its own folder in [app/thoughts](app/thoughts).
 - **Travel maps:** Beijing and Japan keep their notes and places alongside their pages. They share the map and reader in [components/travel](components/travel).
 - **Bookshelf:** [app/library](app/library) holds the book list, measurements, and shelf code. The covers are in [public/library/covers](public/library/covers).
+- **Building UI** — See the [UI guide](ui-skill.md) for component examples, design tokens and lint rules.
 - **Styles:** Start with [styles/tokens.css](styles/tokens.css) for colors, type, and spacing, or [app/globals.css](app/globals.css) for site-wide styles.
 
 ## Check a change
