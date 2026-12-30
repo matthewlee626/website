@@ -56,24 +56,37 @@ test('the seal stamps across the page until Escape restores navigation', async (
   await expect(page).toHaveURL('/thoughts');
 });
 
-test('holding the seal adds one burst per press and a click clears all prints', async ({ page }) => {
+test('holding the seal repeats every second until release and a click clears all prints', async ({ page }) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    window.pulses = [];
+    Object.defineProperty(navigator, 'vibrate', { value: ms => Boolean(window.pulses.push(ms)) });
+  });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const seal = page.getByRole('button', { name: 'Stamp mode' });
   const prints = page.locator('header canvas');
   await seal.hover();
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
   await page.mouse.down();
-  await expect(seal).toHaveAttribute('data-holding', 'true');
-  await expect(prints).toHaveCount(30);
-  await page.waitForTimeout(550);
-  await page.mouse.up();
-  await expect(seal).toHaveAttribute('aria-pressed', 'true');
+  await page.clock.runFor(499);
+  await expect(prints).toHaveCount(0);
+  await page.clock.runFor(1);
   await expect(prints).toHaveCount(30);
   const first = await prints.first().evaluate(canvas => canvas.toDataURL());
-  await page.mouse.down();
+  await page.clock.runFor(999);
+  await expect(prints).toHaveCount(30);
+  await page.clock.runFor(1);
   await expect(prints).toHaveCount(60);
+  await page.clock.runFor(1000);
+  await expect(prints).toHaveCount(90);
   await page.mouse.up();
+  await page.clock.runFor(2000);
+  await expect(prints).toHaveCount(90);
+  await expect(seal).toHaveAttribute('aria-pressed', 'true');
   expect(await prints.first().evaluate(canvas => canvas.toDataURL())).toBe(first);
+  expect(await page.evaluate(() => window.pulses)).toEqual([20, 20, 20]);
+  await page.clock.resume();
   await seal.click();
   await expect(prints).toHaveCount(0);
 });
@@ -118,9 +131,12 @@ test('a touch hold prints within the viewport and retries blocked haptics on rel
     const rect = node.getBoundingClientRect();
     return rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight;
   }).length)).toBe(19);
+  await page.touchscreen.tap(260, 350);
+  await expect(prints).toHaveCount(20);
+  expect(await page.evaluate(() => window.pulses)).toEqual([20, 20, 10]);
   await seal.tap();
   await expect(prints).toHaveCount(0);
-  expect(await page.evaluate(() => window.pulses)).toEqual([20, 20, 10]);
+  expect(await page.evaluate(() => window.pulses)).toEqual([20, 20, 10, 10]);
   await page.close();
 });
 
@@ -142,9 +158,19 @@ test('touch devices with native switches use one seal control and preserve stamp
   for (const count of [19, 38]) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints });
     await expect(prints).toHaveCount(count);
+    // A first hold must leave the native toggle to the release gesture.
+    expect(await seal.isChecked()).toBe(count > 19);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect(seal).toBeChecked();
     await expect(prints).toHaveCount(count);
+  }
+  const paperSwitch = page.locator('header label input[switch]');
+  for (const [index, x] of [260, 110].entries()) {
+    await page.touchscreen.tap(x, 350);
+    await expect(prints).toHaveCount(39 + index);
+    expect(await paperSwitch.isChecked()).toBe(index === 0);
+    const rect = await prints.last().locator('..').evaluate(node => [node.offsetLeft, node.offsetTop]);
+    expect(rect).toEqual([x, 350]);
   }
   await seal.tap();
   await expect(seal).not.toBeChecked();

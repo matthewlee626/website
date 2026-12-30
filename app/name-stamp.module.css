@@ -80,6 +80,17 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Let the paper receive the tap and remain scrollable. Its label toggles the
+   switch through the user's tap, with no scripted click or extra tab stop. */
+.paper input {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  appearance: auto;
+}
+
 .cursor,
 .impression {
   position: absolute;
