@@ -172,36 +172,44 @@ test('touch devices with native switches use one seal control and preserve stamp
   const prints = page.locator('header canvas');
   await expect(seal).toHaveAttribute('switch', '');
   const label = seal.locator('..');
-  const target = label.getByText('印', { exact: true });
+  const target = label.locator('span[aria-hidden]');
   await expect(target).toHaveCSS('user-select', 'text');
   await expect(target).toHaveCSS('color', 'rgba(0, 0, 0, 0)');
   await expect(page.getByRole('button', { name: 'Stamp mode' })).toHaveCount(0);
   const box = await seal.boundingBox();
   const cdp = await page.context().newCDPSession(page);
   const touchPoints = [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }];
-  for (const count of [38, 57]) {
+  for (const count of [38, 57, 76]) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints });
+    await expect(target).toHaveText('印');
     if (count === 38) {
-      // Reproduce a native selection taking over the pointer stream mid-hold.
-      await target.evaluate(node => {
-        document.getSelection().selectAllChildren(node);
-        node.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerType: 'touch' }));
-      });
+      const allowed = await target.evaluate(node =>
+        node.dispatchEvent(new Event('selectstart', { bubbles: true, cancelable: true })));
+      expect(allowed).toBe(false);
+      await target.dispatchEvent('pointercancel', { pointerType: 'touch' });
+      await expect(target).toBeEmpty();
+    } else if (count === 57) {
+      // Some WebKit versions report a selection without a cancelable selectstart.
+      await target.evaluate(node => document.getSelection().selectAllChildren(node));
       await expect.poll(() => page.evaluate(() => document.getSelection().toString())).toBe('');
     }
     await expect(prints).toHaveCount(count);
+    await expect(target).toBeEmpty();
+    await expect(label).toHaveCSS('user-select', 'none');
+    await expect(target).toHaveCSS('user-select', 'none');
     await expect(label).toHaveCSS('scale', '1.07');
     // A first hold must leave the native toggle to the release gesture.
     expect(await seal.isChecked()).toBe(count > 38);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect(seal).toBeChecked();
+    await expect(target).toBeEmpty();
     await expect(label).toHaveCSS('scale', 'none');
     await expect(prints).toHaveCount(count);
   }
   const paperSwitch = page.locator('header label[aria-hidden] input[switch]');
   for (const [index, x] of [260, 110].entries()) {
     await page.touchscreen.tap(x, 350);
-    await expect(prints).toHaveCount(58 + index);
+    await expect(prints).toHaveCount(77 + index);
     expect(await paperSwitch.isChecked()).toBe(index === 0);
     const rect = await prints.last().locator('..').evaluate(node => [node.offsetLeft, node.offsetTop]);
     expect(rect).toEqual([x, 350]);

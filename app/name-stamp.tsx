@@ -28,6 +28,7 @@ export function NameStamp() {
   const cursor = useRef<HTMLSpanElement>(null);
   const seal = useRef<HTMLImageElement>(null);
   const selectionTarget = useRef<HTMLSpanElement>(null);
+  const [selectable, setSelectable] = useState(true);
   const [stencil, setStencil] = useState<Uint8ClampedArray | null>(null);
   const active = mode === "active";
   const nativeSwitch = useSyncExternalStore(subscribe, supportsTouchSwitch, () => false);
@@ -35,18 +36,27 @@ export function NameStamp() {
   const Paper = nativeSwitch ? "label" : "div";
 
   useEffect(() => {
-    if (!nativeSwitch) return;
-    // Let iOS start word selection, then dismiss only the seal's own selection.
+    const label = selectionTarget.current?.parentElement;
+    if (!nativeSwitch || !label) return;
+    // WebKit also fires selectstart between mousedown and click on a short tap.
+    // Removing its text node then would swallow the switch click.
+    function stopSelection(event: Event) {
+      event.preventDefault();
+    }
     function dismissSelection() {
-      const target = selectionTarget.current;
       const selection = document.getSelection();
-      if (!target || !selection || selection.isCollapsed) return;
-      if (target.contains(selection.anchorNode) && target.contains(selection.focusNode)) {
+      if (!selection || selection.isCollapsed) return;
+      if (label?.contains(selection.anchorNode) && label.contains(selection.focusNode)) {
         selection.removeAllRanges();
+        setSelectable(false);
       }
     }
+    label.addEventListener("selectstart", stopSelection);
     document.addEventListener("selectionchange", dismissSelection);
-    return () => document.removeEventListener("selectionchange", dismissSelection);
+    return () => {
+      label.removeEventListener("selectstart", stopSelection);
+      document.removeEventListener("selectionchange", dismissSelection);
+    };
   }, [nativeSwitch]);
 
   useEffect(() => {
@@ -73,6 +83,7 @@ export function NameStamp() {
       activate();
     }
   }, button => {
+    if (nativeSwitch) setSelectable(false);
     setMarks(scatter(button, active ? marks : []));
     activate();
   });
@@ -125,7 +136,17 @@ export function NameStamp() {
           draggable={false}
           priority
         />
-        {nativeSwitch && <span ref={selectionTarget} className={styles.selectionTarget} aria-hidden="true">印</span>}
+        {nativeSwitch && (
+          <span
+            ref={selectionTarget}
+            className={styles.selectionTarget}
+            aria-hidden="true"
+            onTouchStart={() => setSelectable(true)}
+            onPointerCancel={() => setSelectable(false)}
+          >
+            {selectable ? "印" : null}
+          </span>
+        )}
       </Seal>
       <span className="sr-only" id="stamp-instructions">
         Hold the seal or Space to scatter stamps every second. Tap again or press Escape to clear.
