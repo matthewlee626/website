@@ -6,6 +6,13 @@ type ThoughtPost = { visible: boolean; slug: string; title: string; description:
 export const posts: ThoughtPost[] = [
   {
     visible: true,
+    slug: "rambler-launch",
+    writtenOn: "2026-08-30",
+    title: "Rambler made it onto Gboard!",
+    description: "A writing tool we prototyped at Berkeley made it onto the Pixel 11 keyboard.",
+  },
+  {
+    visible: true,
     slug: "beijing",
     writtenOn: "2026-08-29",
     title: "Beijing travel notes",
@@ -17,6 +24,13 @@ export const posts: ThoughtPost[] = [
     writtenOn: "2026-02-21",
     title: "Japan travel notes",
     description: "My notes on Tokyo neighborhoods, Kansai day trips, food, shopping, and shrines, with an interactive map.",
+  },
+  {
+    visible: true,
+    slug: "figma",
+    writtenOn: "2025-09-15",
+    title: "I joined Figma!",
+    description: "I’m working on Figma Make in San Francisco. Here’s why I’m excited about making it easier to try out design ideas.",
   },
 ];
 

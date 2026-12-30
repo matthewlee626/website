@@ -8,7 +8,7 @@ import { visiblePosts } from "@/app/thoughts/posts";
 export const metadata = pageMetadata(
   "/thoughts",
   "Thoughts · Matthew Lee",
-  "My travel notes from Beijing and Japan, with interactive maps of the places I visited.",
+  "Notes on design, research, engineering and travel by Matthew Lee.",
 );
 
 export default function ThoughtsPage() {

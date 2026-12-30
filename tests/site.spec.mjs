@@ -29,6 +29,20 @@ for (const width of [390, 1280]) {
   });
 }
 
+for (const [slug, title, date] of [
+  ['rambler-launch', 'Rambler made it onto Gboard!', '2026-08-30'],
+  ['figma', 'I joined Figma!', '2025-09-15'],
+]) {
+  test(`thoughts archive opens ${slug} with its title and date`, async ({ page }) => {
+    await page.goto('/thoughts');
+    await page.getByRole('link', { name: title.toLowerCase(), exact: true }).click();
+    await expect(page).toHaveURL(`/thoughts/${slug}`);
+    await expect(page.locator('article h1')).toHaveText(title);
+    await expect(page.locator('article time')).toHaveAttribute('datetime', date);
+    await expect(page.locator('article p').first()).toBeVisible();
+  });
+}
+
 test('the seal stamps across the page until Escape restores navigation', async ({ page }) => {
   await page.goto('/');
   const seal = page.getByRole('button', { name: 'Stamp mode' });
