@@ -1,41 +1,36 @@
-# README 
+# Matthew Lee’s website
 
 Uhh, I made my website? It uses Next.js and Tailwind. There's not too much of a template to take but if you're digging around here I assume you're getting some value from this repo!
 
-The [design system](docs/design-system.md) documents shared tokens, components, themes, and extension conventions. Start with `styles/tokens.css` for visual changes.
+## Run it locally
 
-## Development and verification
-
-Use Node.js 24 (`nvm use`) and pnpm 12.14.0. `package.json` pins the Node major
-for Vercel as well; the former Node 20 deployment setting is discontinued.
+Use Node.js 24 and pnpm 12.14.0. If you use nvm, `nvm use` picks up the right Node version from `.nvmrc`.
 
 ```sh
 npm install --global pnpm@12.14.0
 pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [localhost:3000](http://localhost:3000). You don’t need any API keys. The travel maps load their basemap over the internet.
+
+## Where things live
+
+- **Homepage:** [app/page.tsx](app/page.tsx) has my bio, links, and recent posts.
+- **Writing:** [app/thoughts/posts.ts](app/thoughts/posts.ts) controls which posts show up and in what order. Each post has its own folder in [app/thoughts](app/thoughts).
+- **Travel maps:** Beijing and Japan keep their notes and places alongside their pages. They share the map and reader in [components/travel](components/travel).
+- **Bookshelf:** [app/library](app/library) holds the book list, measurements, and shelf code. The covers are in [public/library/covers](public/library/covers).
+- **Styles:** Start with [styles/tokens.css](styles/tokens.css) for colors, type, and spacing, or [app/globals.css](app/globals.css) for site-wide styles.
+
+## Check a change
+
+```sh
 pnpm lint
 pnpm test
 pnpm build
 pnpm typecheck
-pnpm exec playwright install chromium
-pnpm test:e2e
 ```
 
-The browser suite uses a production server on port 3100. It checks navigation,
-permanent redirects, bookshelf buttons/keyboard/touch, and article-to-map
-selection with the real MapLibre worker. It substitutes only the remote basemap
-and glyph responses so those checks do not depend on a tile provider.
+For browser tests, run `pnpm exec playwright install chromium` once, then `pnpm test:e2e` after a build. Playwright starts the site on port 3100 and checks navigation, redirects, the bookshelf, and the travel maps.
 
-The committed visual baselines were captured on macOS with Chrome at 390px
-and 1280px. Run
-`PLAYWRIGHT_CHANNEL=chrome pnpm test:visual` on the same platform to compare the
-homepage and thoughts layouts. Screenshots are opt-in because font rasterization
-differs between operating systems; CI runs the portable behavior checks.
-
-TypeScript 7 powers `pnpm typecheck`. The `typescript` alias supplies Microsoft's
-TypeScript 6 compatibility API for ESLint and Next's API-based tooling. Tests load
-TypeScript/TSX modules with `tsx`, without compiler API shims. See Microsoft's
-[side-by-side migration guidance](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0).
-
-Three ESLint plugins included by `eslint-config-next` still declare peer ranges
-ending at ESLint 9. Keep those warnings visible and run `pnpm lint` when
-updating the toolchain. Run `pnpm audit` to check the current lockfile.
+The optional screenshot tests use Chrome on macOS. Run `PLAYWRIGHT_CHANNEL=chrome pnpm test:visual` to compare the homepage and thoughts page with the saved screenshots.

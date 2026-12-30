@@ -17,12 +17,6 @@
 }
 
 @layer components {
-  .ds-panel {
-    border: var(--border-frame) solid currentColor;
-    border-radius: var(--radius-lg);
-    padding: var(--space-4);
-  }
-  .ds-panel-flush { padding: 0; }
   .ds-heading {
     margin: 0;
     font-size: var(--text-heading);
@@ -31,21 +25,8 @@
     letter-spacing: 0;
   }
   .ds-text-link { color: var(--color-link); text-decoration: underline; }
-  .ds-overlay {
-    z-index: var(--layer-overlay);
-    border: 1px solid hsl(var(--border));
-    border-radius: var(--radius-md);
-    background: hsl(var(--popover));
-    color: hsl(var(--popover-foreground));
-    box-shadow: var(--shadow-overlay);
-    outline: none;
-  }
 }
 
 @layer utilities {
   .text-balance { text-wrap: balance; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ds-overlay { animation: none !important; }
 }

@@ -1,5 +1,5 @@
 import frontEstimates from "./physical-dimensions.json";
-import spineEstimates from "./prototype/spine-estimates.json";
+import spineEstimates from "./shelf/spine-estimates.json";
 import catalogue from "./catalogue-dimensions.json";
 
 export type BookDimensions = {
@@ -19,8 +19,7 @@ type CatalogueDimensions = Partial<Pick<BookDimensions, "widthMm" | "heightMm" |
 const overrides = catalogue as Record<string, CatalogueDimensions>;
 const depths: Record<string, number> = Object.assign({}, ...Object.values(spineEstimates.photos));
 
-// Both views use this resolver. The original photo-derived inputs remain intact
-// so uncertain values can be traced and recalibrated without overwriting evidence.
+// Keep the photo estimates intact so they can be recalibrated independently.
 const dimensions: Record<string, BookDimensions> = Object.fromEntries(
   Object.entries(frontEstimates).map(([slug, estimate]) => {
     const record = overrides[slug];

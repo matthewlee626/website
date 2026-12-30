@@ -3,6 +3,11 @@ const nextConfig = {
     async redirects() {
         return [
             {
+                source: '/library/prototype',
+                destination: '/thoughts/library',
+                permanent: true,
+            },
+            {
                 source: '/blogs/:path*',
                 destination: '/thoughts/:path*',
                 permanent: true,

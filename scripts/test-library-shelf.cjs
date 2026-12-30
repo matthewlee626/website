@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const dimensions = Object.values(require('../app/library/dimensions.ts').default);
-const { shelfOffsets, centralShelfOffsets, distanceAt, popOutProgress, visibleBookRange } = require('../app/library/prototype/geometry.ts');
+const { shelfOffsets, centralShelfOffsets, distanceAt, popOutProgress, visibleBookRange } = require('../app/library/shelf/geometry.ts');
 const byWidth = [...dimensions].sort((a, b) => a.widthMm - b.widthMm);
 const alternating = byWidth.flatMap((book, index) => index < Math.ceil(byWidth.length / 2)
   ? [book, byWidth[byWidth.length - 1 - index]] : []);
@@ -51,11 +51,11 @@ for (const books of [dimensions, [...dimensions].reverse(), alternating]) {
   }
 }
 
-const source = fs.readFileSync('app/library/prototype/shelf.tsx', 'utf8');
+const source = fs.readFileSync('app/library/shelf/shelf.tsx', 'utf8');
 assert.ok(source.includes('zIndex: end - index'), 'Layer order must stay stable');
 console.log('PASS: slot order, moving-cover clearance, continuous return, physical spacing, and virtualization across three book orders and viewport sizes.');
 
-const { advanceMotion } = require('../app/library/prototype/motion.ts');
+const { advanceMotion } = require('../app/library/shelf/motion.ts');
 for (const fps of [30, 60, 120]) {
   const state = { value: 0, target: 120, velocity: 0 };
   const dt = 1000 / fps;
@@ -75,7 +75,7 @@ for (const fps of [30, 60, 120]) {
 }
 console.log('PASS: bounded acceleration, rapid reversal, speed limit, and settling at 30/60/120 fps.');
 
-const { loopingShelf, wrapIndex } = require('../app/library/prototype/loop.ts');
+const { loopingShelf, wrapIndex } = require('../app/library/shelf/loop.ts');
 for (const thicknesses of [[20], [12, 40], dimensions.map(book => book.thicknessMm)]) {
   const rail = loopingShelf(thicknesses);
   const count = thicknesses.length;
@@ -107,7 +107,7 @@ for (const center of [-0.001, 0, 0.001, count - 0.001, count, count + 0.001]) {
 }
 console.log('PASS: repeated-lap layout and cover order at both loop seams.');
 
-const { swipePosition, swipeTarget } = require('../app/library/prototype/swipe.ts');
+const { swipePosition, swipeTarget } = require('../app/library/shelf/swipe.ts');
 for (const origin of [-1, 0, 4.3, count - 1]) {
   for (const width of [320, 390, 700]) {
     for (const movement of [-1000, -80, -10, 0, 10, 80, 1000]) {
@@ -124,7 +124,7 @@ for (const origin of [-1, 0, 4.3, count - 1]) {
 assert.equal(swipePosition(3.2, 0, 390), 3.2, 'Interrupting a snap does not jump the shelf');
 console.log('PASS: single-book swipes, small gesture reset, cancellation, and interrupted snaps.');
 
-const { wheelProgress } = require('../app/library/prototype/motion.ts');
+const { wheelProgress } = require('../app/library/shelf/motion.ts');
 assert.equal(wheelProgress(0), 0);
 assert.equal(wheelProgress(1), 1);
 for (const fps of [30, 60, 120]) {

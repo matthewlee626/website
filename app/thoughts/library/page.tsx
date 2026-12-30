@@ -1,7 +1,8 @@
-import Shelf from "@/app/library/prototype/shelf";
+import Shelf from "@/app/library/shelf/shelf";
 import { shuffledShelfBooks } from "@/app/library/shelf-books";
+import { postMetadata } from "@/app/site-metadata";
 
-export { metadata } from "@/app/library/grid";
+export const metadata = postMetadata("library");
 export const dynamic = "force-dynamic";
 
 export default function LibraryPage() {
