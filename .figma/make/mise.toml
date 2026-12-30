@@ -1,0 +1,4 @@
+# Auto-generated during Figma make bootstrap because this project shipped no mise config.
+[tools]
+node = "24"
+"npm:pnpm" = "12.14.0"
