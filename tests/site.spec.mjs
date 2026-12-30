@@ -11,7 +11,7 @@ for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await expect(page.getByRole('heading', { name: "How's it going? I'm Matthew!" })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'reading', exact: true })).toHaveAttribute('href', '/thoughts/library');
+    await expect(page.getByRole('link', { name: 'reading', exact: true })).toHaveAttribute('href', '/library');
     await expect(page.locator('header nav a')).toHaveCount(3);
     const recent = page.getByRole('region', { name: 'thoughts' });
     const recentLinks = await recent.locator('li a').evaluateAll(links => links.map(link => link.pathname));
@@ -24,7 +24,7 @@ for (const width of [390, 1280]) {
     expect(recentLinks).toEqual(archiveLinks.slice(0, 3));
     await expect(page.getByRole('link', { name: 'beijing travel notes', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'japan travel notes', exact: true })).toBeVisible();
-    await expect(page.locator('a[href="/thoughts/library"]')).toHaveCount(0);
+    await expect(page.locator('a[href="/library"]')).toHaveCount(0);
     if (process.env.VISUAL_CHECK) await expect(page).toHaveScreenshot(`thoughts-${width}.png`, { fullPage: true });
   });
 }
@@ -84,9 +84,9 @@ test('reduced motion skips the stamp bounce and still clears the ink', async ({ 
 
 test('legacy URLs retain permanent redirects', async ({ request }) => {
   for (const [from, to] of [
-    ['/blogs', '/thoughts'], ['/library/prototype', '/thoughts/library'],
+    ['/blogs', '/thoughts'], ['/library/prototype', '/library'],
     ['/blogs/japan', '/thoughts/japan'], ['/blog/beijing', '/thoughts/beijing'],
-    ['/beijing', '/thoughts/beijing'], ['/library', '/thoughts/library'],
+    ['/beijing', '/thoughts/beijing'], ['/thoughts/library', '/library'],
     ['/resume', '/resume.pdf'], ['/a2gs', 'https://matthewlee626.notion.site/a2gs'],
     ['/travels', 'https://matthewlee626.notion.site/travels'],
   ]) {
@@ -97,7 +97,7 @@ test('legacy URLs retain permanent redirects', async ({ request }) => {
 });
 
 test('bookshelf buttons and page-wide arrow keys select the neighboring book', async ({ page }) => {
-  await page.goto('/thoughts/library');
+  await page.goto('/library');
   const selected = page.getByRole('button', { pressed: true });
   await expect(selected).toHaveCount(1);
   const first = await selected.getAttribute('aria-label');
@@ -110,14 +110,14 @@ test('bookshelf buttons and page-wide arrow keys select the neighboring book', a
   await expect(selected).toHaveAttribute('aria-label', next);
   await page.keyboard.press('ArrowLeft');
   await expect(selected).toHaveAttribute('aria-label', first);
-  await expect(page.getByRole('link', { name: 'request', exact: true })).toHaveAttribute('href', /^https:\/\/x.com\//);
+  await expect(page.getByRole('link', { name: 'request', exact: true })).toHaveCount(0);
 });
 
 test('touch swipe advances one book and a reverse swipe restores it', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const page = await context.newPage();
   page.on('pageerror', error => { throw error; });
-  await page.goto('/thoughts/library');
+  await page.goto('/library');
   const selected = page.getByRole('button', { pressed: true });
   await expect(selected).toHaveCount(1);
   const first = await selected.getAttribute('aria-label');
@@ -238,3 +238,16 @@ for (const width of [390, 1084]) {
     await expect(page.locator('#chaoyang [data-map-location="25"] button').first()).toHaveAttribute('aria-pressed', 'true');
   });
 }
+
+test('library search carries results across views and opens the selected book', async ({ page }) => {
+  await page.goto('/library');
+  const search = page.getByRole('textbox', { name: 'Search by title or author' });
+  await search.fill('embrace');
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(search).toHaveValue('');
+  await search.fill('soren iverson');
+  await expect(page.getByRole('row')).toHaveCount(2);
+  await page.getByRole('button', { name: 'grid', exact: true }).click();
+  await page.getByRole('button', { name: /Can You Imagine/ }).click();
+  await expect(page.getByRole('button', { pressed: true })).toHaveAccessibleName('Can You Imagine?, by Soren Iverson');
+});

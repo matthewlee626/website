@@ -58,7 +58,7 @@ export default function Home() {
           (Berkeley&apos;s hackathon) and taught CS at <TextLink href="https://www.addiscoder.com/">AddisCoder</TextLink> in Ethiopia.
         </p>
         <p>
-          In my free time, I love skiing, <TextLink href="/thoughts/library" target="_self">reading</TextLink>{" "}
+          In my free time, I love skiing, <TextLink href="/library" target="_self">reading</TextLink>{" "}
           (design, political economy, and sci-fi), and{" "}
           <TextLink href="https://www.sfchronicle.com/food/article/beli-restaurants-bay-area-app-20772802.php">yapping about food</TextLink>.
         </p>

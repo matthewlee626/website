@@ -4,7 +4,12 @@ const nextConfig = {
         return [
             {
                 source: '/library/prototype',
-                destination: '/thoughts/library',
+                destination: '/library',
+                permanent: true,
+            },
+            {
+                source: '/thoughts/library',
+                destination: '/library',
                 permanent: true,
             },
             {

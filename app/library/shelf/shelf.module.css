@@ -1,26 +1,17 @@
 .page {
   --book-scale: 1;
   position: relative;
-  height: calc(100svh - 64px);
-  min-height: 580px;
+  height: calc(100svh - var(--library-top));
+  min-height: 510px;
   overflow: hidden;
   background: var(--color-canvas);
   color: var(--color-text);
   font-family: var(--font-body);
 }
 
-.header {
-  position: absolute;
-  top: var(--space-7);
-  left: var(--page-gutter);
-  z-index: var(--layer-shelf-header);
-  pointer-events: none;
-}
-
-
 .stage {
   position: absolute;
-  inset: 85px 0 195px;
+  inset: 40px 0 165px;
   perspective: 1800px;
   cursor: grab;
   touch-action: none;
@@ -109,14 +100,11 @@
 .author { margin: 5px 0 0; font-size: var(--text-sm); color: var(--color-text-muted); }
 .footer button { width: 32px; height: 32px; padding: 0; background: transparent; border: 0; color: inherit; font-size: var(--text-heading); cursor: pointer; }
 .footer button:disabled { opacity: .3; cursor: default; }
-.footer .request { display: inline-flex; align-items: center; justify-content: center; width: 144px; height: 36px; margin-top: 12px; align-self: center; border: 1px solid #fff; border-radius: 6px; background: #fff; color: var(--color-canvas); font-size: var(--text-sm); text-decoration: none; transition: background-color 150ms ease; }
-.footer .request:hover { background: #f0f3f8; }
 .footer :focus-visible { outline: 2px solid var(--color-text); outline-offset: 4px; }
 
 @media (max-width: 700px) {
   .page { --book-scale: .75; min-height: 520px; }
-  .header { top: 22px; }
-  .stage { inset: 80px 0 215px; }
+  .stage { inset: 28px 0 180px; }
   .footer { bottom: 24px; }
 }
 
