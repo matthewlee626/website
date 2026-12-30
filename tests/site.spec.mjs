@@ -56,6 +56,74 @@ test('the seal stamps across the page until Escape restores navigation', async (
   await expect(page).toHaveURL('/thoughts');
 });
 
+test('holding the seal adds one burst per press and a click clears all prints', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const seal = page.getByRole('button', { name: 'Stamp mode' });
+  const prints = page.locator('header canvas');
+  await seal.hover();
+  await page.mouse.down();
+  await expect(seal).toHaveAttribute('data-holding', 'true');
+  await expect(prints).toHaveCount(30);
+  await page.waitForTimeout(550);
+  await page.mouse.up();
+  await expect(seal).toHaveAttribute('aria-pressed', 'true');
+  await expect(prints).toHaveCount(30);
+  const first = await prints.first().evaluate(canvas => canvas.toDataURL());
+  await page.mouse.down();
+  await expect(prints).toHaveCount(60);
+  await page.mouse.up();
+  expect(await prints.first().evaluate(canvas => canvas.toDataURL())).toBe(first);
+  await seal.click();
+  await expect(prints).toHaveCount(0);
+});
+
+test('dragging cancels the seal hold and Space can stamp without vibration support', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.addInitScript(() => Object.defineProperty(navigator, 'vibrate', { value: undefined }));
+  await page.goto('/');
+  const seal = page.getByRole('button', { name: 'Stamp mode' });
+  await seal.hover();
+  await page.mouse.down();
+  const box = await seal.boundingBox();
+  await page.mouse.move(box.x + box.width / 2 + 10, box.y + box.height / 2);
+  await page.mouse.up();
+  await expect(seal).toHaveAttribute('aria-pressed', 'false');
+  await seal.focus();
+  await page.keyboard.down('Space');
+  await expect(page.locator('header canvas')).toHaveCount(42);
+  await page.keyboard.up('Space');
+  await expect(seal).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('header canvas')).toHaveCount(0);
+});
+
+test('a touch hold prints within the viewport and retries blocked haptics on release', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  await page.addInitScript(() => {
+    window.pulses = [];
+    Object.defineProperty(navigator, 'vibrate', { value: ms => window.pulses.push(ms) > 1 });
+  });
+  await page.goto('/');
+  const seal = page.getByRole('button', { name: 'Stamp mode' });
+  const box = await seal.boundingBox();
+  const cdp = await page.context().newCDPSession(page);
+  const touchPoints = [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints });
+  const prints = page.locator('header canvas');
+  await expect(prints).toHaveCount(19);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect(seal).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => prints.evaluateAll(nodes => nodes.filter(node => {
+    const rect = node.getBoundingClientRect();
+    return rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight;
+  }).length)).toBe(19);
+  await seal.tap();
+  await expect(prints).toHaveCount(0);
+  expect(await page.evaluate(() => window.pulses)).toEqual([20, 20, 10]);
+  await page.close();
+});
+
 test('tapping the seal again clears stamps on touch screens', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
   await page.goto('/');

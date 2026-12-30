@@ -17,15 +17,20 @@
   cursor: pointer;
   flex-shrink: 0;
   rotate: 0deg;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .seal:hover { rotate: -5deg; }
 }
 
+.seal img { pointer-events: none; }
 .seal[aria-pressed="true"] img { opacity: 0; }
 
-.seal[aria-pressed="true"]::after,
+.seal::after,
 .impression:empty,
 .cursor {
   background-color: #ff563b;
@@ -33,11 +38,19 @@
   pointer-events: none;
 }
 
-.seal[aria-pressed="true"]::after {
+.seal::after {
   content: "";
   position: absolute;
   inset: 0;
+  opacity: 0;
 }
+
+.seal[data-holding="true"]::after {
+  opacity: 1;
+  transition: opacity var(--hold-duration) linear;
+}
+
+.seal[aria-pressed="true"]::after { opacity: 1; }
 
 .paper {
   position: absolute;
