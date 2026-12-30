@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { INK_SIZE, makeStencil, printInk } from "./stamp-ink";
 import { scatter, tilt, type Impression } from "./stamp-scatter";
 import { useSealPress } from "./use-seal-press";
@@ -9,6 +9,12 @@ import styles from "./name-stamp.module.css";
 
 // Keep at least two complete bursts even on the largest displays.
 const MAX_PRINTS = 160;
+
+// WebKit can give a native tick on a direct switch toggle. It controls the timing.
+const subscribe = () => () => {};
+const supportsTouchSwitch = () =>
+  navigator.maxTouchPoints > 0 && !navigator.vibrate && "switch" in HTMLInputElement.prototype;
+const stampLabel = { "aria-label": "Stamp mode", "aria-describedby": "stamp-instructions" };
 
 function InkPrint({ stencil }: { stencil: Uint8ClampedArray }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -26,6 +32,8 @@ export function NameStamp() {
   const seal = useRef<HTMLImageElement>(null);
   const [stencil, setStencil] = useState<Uint8ClampedArray | null>(null);
   const active = mode === "active";
+  const nativeSwitch = useSyncExternalStore(subscribe, supportsTouchSwitch, () => false);
+  const Seal = nativeSwitch ? "span" : "button";
 
   useEffect(() => {
     if (!active) return;
@@ -42,7 +50,7 @@ export function NameStamp() {
     setMode("active");
   }
 
-  const press = useSealPress(() => {
+  const { handlers, onToggle } = useSealPress(() => {
     if (active) {
       navigator.vibrate?.(10);
       setMode("clearing");
@@ -70,14 +78,11 @@ export function NameStamp() {
 
   return (
     <>
-      <button
-        type="button"
+      <Seal
         className={styles.seal}
-        aria-pressed={active}
-        aria-label="Stamp mode"
-        aria-describedby="stamp-instructions"
         data-mode={mode}
-        {...press}
+        {...handlers}
+        {...(nativeSwitch ? {} : { ...stampLabel, type: "button" as const, "aria-pressed": active, onClick: onToggle })}
         onAnimationEnd={() => {
           if (mode === "clearing") {
             setMarks([]);
@@ -85,16 +90,26 @@ export function NameStamp() {
           }
         }}
       >
+        {nativeSwitch && (
+          <input
+            {...stampLabel}
+            type="checkbox"
+            role="switch"
+            {...{ switch: "" }}
+            checked={active}
+            onChange={onToggle}
+          />
+        )}
         <Image
           ref={seal}
           src="/white-name-stamp.svg"
-          alt="stamp of my name"
+          alt={nativeSwitch ? "" : "stamp of my name"}
           width={68}
           height={68}
           draggable={false}
           priority
         />
-      </button>
+      </Seal>
       <span className="sr-only" id="stamp-instructions">
         Hold the seal or Space to scatter stamps. Tap again or press Escape to clear.
       </span>
