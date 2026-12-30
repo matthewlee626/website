@@ -1,5 +1,9 @@
 {
   "method": "Visual estimates: spine thickness relative to spine length in the user's shelf photographs, calibrated against the existing approximate book heights. Rounded to whole millimetres; not measured or edition-verified dimensions.",
+  "approximateDepthsWithoutSpinePhotos": {
+    "39-can-you-imagine": 20,
+    "41-embrace": 6
+  },
   "photos": {
     "IMG_4004.HEIC": {
       "01-dissolving-classroom": 15,

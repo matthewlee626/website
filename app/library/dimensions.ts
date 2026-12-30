@@ -7,7 +7,7 @@ export type BookDimensions = {
   heightMm: number;
   thicknessMm: number;
   status: string;
-  thicknessStatus: "catalogue-listed" | "photo-estimate";
+  thicknessStatus: "catalogue-listed" | "photo-estimate" | "approximate";
   sources: string[];
   note: string;
   isbn?: string;
@@ -18,13 +18,15 @@ type CatalogueDimensions = Partial<Pick<BookDimensions, "widthMm" | "heightMm" |
 
 const overrides = catalogue as Record<string, CatalogueDimensions>;
 const depths: Record<string, number> = Object.assign({}, ...Object.values(spineEstimates.photos));
+const approximate: Record<string, number> = spineEstimates.approximateDepthsWithoutSpinePhotos;
 
 // Keep the photo estimates intact so they can be recalibrated independently.
 const dimensions: Record<string, BookDimensions> = Object.fromEntries(
   Object.entries(frontEstimates).map(([slug, estimate]) => {
     const record = overrides[slug];
     const heightMm = record?.heightMm ?? estimate.heightMm;
-    const rawDepth = depths[slug] ?? record?.thicknessMm;
+    const rawDepth = depths[slug] ?? record?.thicknessMm ?? approximate[slug];
+    const estimateStatus = depths[slug] ? "photo-estimate" : "approximate";
     if (!Number.isFinite(rawDepth) || rawDepth <= 0) {
       throw new Error(`Missing physical depth for ${slug}`);
     }
@@ -34,10 +36,10 @@ const dimensions: Record<string, BookDimensions> = Object.fromEntries(
       // The visual depth/height ratio from the original photo stays unchanged
       // when a reliable height becomes available but depth is still uncertain.
       thicknessMm: record?.thicknessMm ?? Math.round(rawDepth * heightMm / estimate.heightMm * 10) / 10,
-      status: record?.status ?? "photo-estimate",
-      thicknessStatus: record?.thicknessMm === undefined ? "photo-estimate" : "catalogue-listed",
+      status: record?.status ?? estimateStatus,
+      thicknessStatus: record?.thicknessMm === undefined ? estimateStatus : "catalogue-listed",
       sources: record?.sources ?? [],
-      note: record?.note ?? "No securely matched three-dimensional catalogue record; retain original photo-based estimates.",
+      note: record?.note ?? (depths[slug] ? "No securely matched three-dimensional catalogue record; retain original photo-based estimates." : "Estimated from cover proportions; physical size and spine not measured."),
       ...(record?.isbn ? { isbn: record.isbn } : {}),
     } satisfies BookDimensions];
   }),

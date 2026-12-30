@@ -33,8 +33,7 @@ function imageStyle(book: ShelfBook): CSSProperties | undefined {
   };
 }
 
-export default function Shelf({ books }: { books: ShelfBook[] }) {
-  const initial = Math.min(6, books.length - 1);
+export default function Shelf({ books, initial = Math.min(6, books.length - 1) }: { books: ShelfBook[]; initial?: number }) {
   const rail = useMemo(() => loopingShelf(books.map((item) => item.physical.thicknessMm)), [books]);
   const { distance: focusDistance, moveTo, moveBy, jumpTo, stop } = useShelfMotion(rail.distanceAt(initial));
   const position = rail.positionAt(focusDistance);
