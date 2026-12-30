@@ -73,6 +73,7 @@ test('holding the seal repeats every second until release and a click clears all
   await expect(prints).toHaveCount(0);
   await page.clock.runFor(1);
   await expect(prints).toHaveCount(30);
+  await expect(seal).toHaveCSS('scale', '1.07');
   const first = await prints.first().evaluate(canvas => canvas.toDataURL());
   await page.clock.runFor(999);
   await expect(prints).toHaveCount(30);
@@ -80,13 +81,32 @@ test('holding the seal repeats every second until release and a click clears all
   await expect(prints).toHaveCount(60);
   await page.clock.runFor(1000);
   await expect(prints).toHaveCount(90);
-  await page.mouse.up();
-  await page.clock.runFor(2000);
-  await expect(prints).toHaveCount(90);
-  await expect(seal).toHaveAttribute('aria-pressed', 'true');
+  await expect(seal).toHaveCSS('scale', '1.07');
   expect(await prints.first().evaluate(canvas => canvas.toDataURL())).toBe(first);
   expect(await page.evaluate(() => window.pulses)).toEqual([20, 20, 20]);
+  await page.clock.runFor(1000);
+  await expect(prints).toHaveCount(120);
+  await page.clock.runFor(1000);
+  await expect(prints).toHaveCount(150);
+  // Force removals from the end, middle and beginning of the previous batches.
+  await prints.evaluateAll(nodes => {
+    nodes.forEach((node, i) => { node.dataset.order = String(i); });
+    const random = Math.random;
+    const picks = [0.999, 0.5, 0];
+    Math.random = () => picks.shift() ?? random();
+  });
+  await page.clock.runFor(1000);
+  await expect(prints).toHaveCount(160);
+  const survivors = await prints.evaluateAll(nodes => nodes.filter(node => node.dataset.order).map(node => Number(node.dataset.order)));
+  expect(survivors).toHaveLength(130);
+  for (const index of [149, 74, 0]) expect(survivors).not.toContain(index);
+  await page.mouse.up();
+  await page.clock.runFor(2000);
+  await expect(prints).toHaveCount(160);
+  await expect(seal).toHaveAttribute('aria-pressed', 'true');
+  expect(await page.evaluate(() => window.pulses)).toEqual(Array(6).fill(20));
   await page.clock.resume();
+  await expect(seal).toHaveCSS('scale', 'none');
   await seal.click();
   await expect(prints).toHaveCount(0);
 });
@@ -151,30 +171,48 @@ test('touch devices with native switches use one seal control and preserve stamp
   const seal = page.getByRole('switch', { name: 'Stamp mode' });
   const prints = page.locator('header canvas');
   await expect(seal).toHaveAttribute('switch', '');
+  const label = seal.locator('..');
+  const target = label.getByText('印', { exact: true });
+  await expect(target).toHaveCSS('user-select', 'text');
+  await expect(target).toHaveCSS('color', 'rgba(0, 0, 0, 0)');
   await expect(page.getByRole('button', { name: 'Stamp mode' })).toHaveCount(0);
   const box = await seal.boundingBox();
   const cdp = await page.context().newCDPSession(page);
   const touchPoints = [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }];
-  for (const count of [19, 38]) {
+  for (const count of [38, 57]) {
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints });
+    if (count === 38) {
+      // Reproduce a native selection taking over the pointer stream mid-hold.
+      await target.evaluate(node => {
+        document.getSelection().selectAllChildren(node);
+        node.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerType: 'touch' }));
+      });
+      await expect.poll(() => page.evaluate(() => document.getSelection().toString())).toBe('');
+    }
     await expect(prints).toHaveCount(count);
+    await expect(label).toHaveCSS('scale', '1.07');
     // A first hold must leave the native toggle to the release gesture.
-    expect(await seal.isChecked()).toBe(count > 19);
+    expect(await seal.isChecked()).toBe(count > 38);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await expect(seal).toBeChecked();
+    await expect(label).toHaveCSS('scale', 'none');
     await expect(prints).toHaveCount(count);
   }
-  const paperSwitch = page.locator('header label input[switch]');
+  const paperSwitch = page.locator('header label[aria-hidden] input[switch]');
   for (const [index, x] of [260, 110].entries()) {
     await page.touchscreen.tap(x, 350);
-    await expect(prints).toHaveCount(39 + index);
+    await expect(prints).toHaveCount(58 + index);
     expect(await paperSwitch.isChecked()).toBe(index === 0);
     const rect = await prints.last().locator('..').evaluate(node => [node.offsetLeft, node.offsetTop]);
     expect(rect).toEqual([x, 350]);
   }
-  await seal.tap();
+  await label.tap();
   await expect(seal).not.toBeChecked();
   await expect(prints).toHaveCount(0);
+  const bio = page.locator('main p').first();
+  await bio.evaluate(node => document.getSelection().selectAllChildren(node));
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)));
+  expect(await page.evaluate(() => document.getSelection().toString())).toContain('engineer');
   await page.close();
 });
 

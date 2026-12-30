@@ -1,14 +1,15 @@
 .seal,
 .cursor,
 .impression {
-  width: 56px;
+  --seal-size: 56px;
+  width: var(--seal-size);
   aspect-ratio: 1;
 }
 
 @media (min-width: 40rem) {
   .seal,
   .cursor,
-  .impression { width: 68px; }
+  .impression { --seal-size: 68px; }
 }
 
 .seal {
@@ -27,7 +28,7 @@
   .seal:hover { rotate: -5deg; }
 }
 
-/* Use the native switch for hit testing and the seal for its visible state. */
+/* Taps on the label still activate its switch. Let a hold select one glyph. */
 .seal input {
   position: absolute;
   inset: 0;
@@ -35,8 +36,29 @@
   height: 100%;
   margin: 0;
   opacity: 0;
-  cursor: pointer;
+  pointer-events: none;
   appearance: auto;
+}
+
+.seal:has(input),
+.selectionTarget {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.selectionTarget {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font: var(--seal-size)/1 sans-serif;
+  text-align: center;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.selectionTarget::selection {
+  color: transparent;
+  background: transparent;
 }
 
 .seal:has(input:focus-visible) {
@@ -121,8 +143,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .seal { transition: rotate 90ms ease-out; }
-  .seal:active { transform: scale(.93); }
+  .seal { transition: rotate 90ms ease-out, scale 140ms ease-out; }
+  .seal[data-holding="true"] { scale: 1.07; }
   .impression { animation: press 240ms ease-out; }
 }
 

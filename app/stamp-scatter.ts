@@ -1,5 +1,7 @@
 export type Impression = { id: number; x: number; y: number; angle: number };
 
+export const MAX_PRINTS = 160;
+
 export function tilt() {
   return (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 10);
 }
@@ -9,8 +11,9 @@ function burstSize(area: number) {
   const phone = 390 * 844;
   const laptop = 1280 * 900;
   const scale = (area - phone) / (laptop - phone);
-  return Math.min(80, Math.round(19 + 11 * scale));
+  return Math.min(MAX_PRINTS / 2, Math.round(19 + 11 * scale));
 }
+
 export function scatter(seal: HTMLElement, marks: Impression[]) {
   const paper = seal.offsetParent!.getBoundingClientRect();
   const button = seal.getBoundingClientRect();
@@ -19,13 +22,17 @@ export function scatter(seal: HTMLElement, marks: Impression[]) {
   const top = Math.max(0, -paper.top);
   const bottom = Math.min(paper.height, window.innerHeight - paper.top);
   const count = burstSize(paper.width * (bottom - top));
-  const occupied = marks.map(mark => ({ x: mark.x * paper.width / 100, y: mark.y }));
+  // Sample without replacement across all previous prints, preserving survivors' stacking order.
+  const next = marks.slice();
+  while (next.length + count > MAX_PRINTS) {
+    next.splice(Math.floor(Math.random() * next.length), 1);
+  }
+  const occupied = next.map(mark => ({ x: mark.x * paper.width / 100, y: mark.y }));
   occupied.push({
     x: button.left - paper.left + button.width / 2,
     y: button.top - paper.top + button.height / 2,
   });
 
-  const burst: Impression[] = [];
   const lastId = marks.at(-1)?.id ?? 0;
   for (let i = 0; i < count; i++) {
     // Prefer open space, but allow overlap as the page fills up.
@@ -41,7 +48,7 @@ export function scatter(seal: HTMLElement, marks: Impression[]) {
       }
     }
     occupied.push(best);
-    burst.push({ id: lastId + i + 1, x: best.x / paper.width * 100, y: best.y, angle: tilt() });
+    next.push({ id: lastId + i + 1, x: best.x / paper.width * 100, y: best.y, angle: tilt() });
   }
-  return burst;
+  return next;
 }
