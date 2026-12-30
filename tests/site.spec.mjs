@@ -23,9 +23,12 @@ for (const width of [390, 1280]) {
     const seal = page.getByRole('img', { name: 'stamp of my name' });
     await seal.evaluate(image => image.decode());
     const sealTop = (await seal.boundingBox()).y;
-    const recentBox = await recent.boundingBox();
-    const bottomSpace = page.viewportSize().height - recentBox.y - recentBox.height;
-    expect(Math.abs(sealTop - bottomSpace)).toBeLessThan(12);
+    // The two pages center the same reference height even when the bio wraps differently.
+    const referenceHeight = width === 390 ? 800 : 688;
+    expect(sealTop).toBe((page.viewportSize().height - referenceHeight) / 2);
+    await page.setViewportSize({ width, height: 1020 });
+    expect((await seal.boundingBox()).y).toBe(sealTop + 60);
+    await page.setViewportSize({ width, height: 900 });
     if (process.env.VISUAL_CHECK) await expect(page).toHaveScreenshot(`home-${width}.png`, { fullPage: true });
     await page.getByRole('link', { name: 'view all thoughts', exact: true }).click();
     await expect(page).toHaveURL('/thoughts');
