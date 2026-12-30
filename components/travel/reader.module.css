@@ -3,7 +3,6 @@
 .notes { padding:32px clamp(26px,4vw,64px) 80px;min-width:0;font-family:var(--font-body);font-size:var(--text-body);line-height:var(--leading-body); }
 .notes nav { display:flex;gap:12px;font-size:14px;margin-bottom:48px; }
 .notes a { color:var(--color-link);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere; }
-.notes h1 { font-size:1.75rem;line-height:1.4;letter-spacing:0;font-weight:400;margin:0 0 32px; }
 .notes h2 { font-size:var(--text-heading);font-weight:400;line-height:var(--leading-heading);margin:48px 0 24px; }
 .notes h3 { font-size:var(--text-heading);font-weight:400;line-height:var(--leading-heading);margin:0; }
 .notes p { margin:0 0 24px; }

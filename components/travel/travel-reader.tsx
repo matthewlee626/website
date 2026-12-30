@@ -64,12 +64,14 @@ export default function TravelReader({ config, children }: { config: AtlasConfig
     followReading();
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, [config.routeGroup]);
-  return <PageLayout className={styles.reader}>
-    <div className={styles.mapPane}><TravelMap config={config} embedded area={area} locationId={locationId} onPlaceSelect={selectFromMap} /></div>
-    <article ref={notes} className={styles.notes}>
-      {/* The render prop passes selectLocation to click handlers; it does not call it during render. */}
-      {/* eslint-disable-next-line react-hooks/refs */}
-      {children(selectLocation, locationId)}
-    </article>
+  return <PageLayout>
+    <div className={styles.reader}>
+      <div className={styles.mapPane}><TravelMap config={config} embedded area={area} locationId={locationId} onPlaceSelect={selectFromMap} /></div>
+      <article ref={notes} className={styles.notes}>
+        {/* The render prop passes selectLocation to click handlers; it does not call it during render. */}
+        {/* eslint-disable-next-line react-hooks/refs */}
+        {children(selectLocation, locationId)}
+      </article>
+    </div>
   </PageLayout>;
 }
