@@ -3,13 +3,11 @@
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { INK_SIZE, makeStencil, printInk } from "./stamp-ink";
+import { scatter, tilt, type Impression } from "./stamp-scatter";
+import { useSealPress } from "./use-seal-press";
 import styles from "./name-stamp.module.css";
 
-type Impression = { id: number; x: number; y: number; angle: number };
-
-function tilt() {
-  return (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 10);
-}
+const MAX_PRINTS = 100;
 
 function InkPrint({ stencil }: { stencil: Uint8ClampedArray }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -37,23 +35,32 @@ export function NameStamp() {
     return () => window.removeEventListener("keydown", clear);
   }, [active]);
 
-  function toggle() {
+  function activate() {
+    if (!stencil && seal.current) setStencil(makeStencil(seal.current));
+    setAngle(tilt());
+    setMode("active");
+  }
+
+  const press = useSealPress(() => {
     if (active) {
+      navigator.vibrate?.(10);
       setMode("clearing");
     } else {
-      if (!stencil && seal.current) setStencil(makeStencil(seal.current));
       setMarks([]);
-      setAngle(tilt());
-      setMode("active");
+      activate();
     }
-  }
+  }, button => {
+    const previous = active ? marks : [];
+    setMarks([...previous, ...scatter(button, previous)].slice(-MAX_PRINTS));
+    activate();
+  });
 
   function stamp(event: MouseEvent<HTMLDivElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = event.clientY - rect.top;
     setMarks(previous => [
-      ...previous.slice(-99),
+      ...previous.slice(1 - MAX_PRINTS),
       { id: (previous.at(-1)?.id ?? 0) + 1, x, y, angle },
     ]);
     setAngle(tilt());
@@ -67,8 +74,9 @@ export function NameStamp() {
         className={styles.seal}
         aria-pressed={active}
         aria-label="Stamp mode"
+        aria-describedby="stamp-instructions"
         data-mode={mode}
-        onClick={toggle}
+        {...press}
         onAnimationEnd={() => {
           if (mode === "clearing") {
             setMarks([]);
@@ -82,9 +90,13 @@ export function NameStamp() {
           alt="stamp of my name"
           width={68}
           height={68}
+          draggable={false}
           priority
         />
       </button>
+      <span className="sr-only" id="stamp-instructions">
+        Hold the seal or Space to scatter stamps. Tap again or press Escape to clear.
+      </span>
       {mode !== "off" && (
         <div
           className={styles.paper}
