@@ -4,7 +4,13 @@ export function tilt() {
   return (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 10);
 }
 
-// The original seal and 24 impressions make a full sheet of 25.
+// Scale by visible area, from 19 prints on a phone to 30 on a laptop.
+function burstSize(area: number) {
+  const phone = 390 * 844;
+  const laptop = 1280 * 900;
+  const scale = (area - phone) / (laptop - phone);
+  return Math.min(80, Math.round(19 + 11 * scale));
+}
 export function scatter(seal: HTMLButtonElement, marks: Impression[]) {
   const paper = seal.offsetParent!.getBoundingClientRect();
   const button = seal.getBoundingClientRect();
@@ -12,6 +18,7 @@ export function scatter(seal: HTMLButtonElement, marks: Impression[]) {
   const inset = size * 0.6; // Leave room for the rotated corners.
   const top = Math.max(0, -paper.top);
   const bottom = Math.min(paper.height, window.innerHeight - paper.top);
+  const count = burstSize(paper.width * (bottom - top));
   const occupied = marks.map(mark => ({ x: mark.x * paper.width / 100, y: mark.y }));
   occupied.push({
     x: button.left - paper.left + button.width / 2,
@@ -20,7 +27,7 @@ export function scatter(seal: HTMLButtonElement, marks: Impression[]) {
 
   const burst: Impression[] = [];
   const lastId = marks.at(-1)?.id ?? 0;
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < count; i++) {
     // Prefer open space, but allow overlap as the page fills up.
     let best = { x: 0, y: 0 };
     let clearance = -1;

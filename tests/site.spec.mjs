@@ -57,20 +57,21 @@ test('the seal stamps across the page until Escape restores navigation', async (
 });
 
 test('holding the seal adds one burst per press and a click clears all prints', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const seal = page.getByRole('button', { name: 'Stamp mode' });
   const prints = page.locator('header canvas');
   await seal.hover();
   await page.mouse.down();
   await expect(seal).toHaveAttribute('data-holding', 'true');
-  await expect(prints).toHaveCount(24);
+  await expect(prints).toHaveCount(30);
   await page.waitForTimeout(550);
   await page.mouse.up();
   await expect(seal).toHaveAttribute('aria-pressed', 'true');
-  await expect(prints).toHaveCount(24);
+  await expect(prints).toHaveCount(30);
   const first = await prints.first().evaluate(canvas => canvas.toDataURL());
   await page.mouse.down();
-  await expect(prints).toHaveCount(48);
+  await expect(prints).toHaveCount(60);
   await page.mouse.up();
   expect(await prints.first().evaluate(canvas => canvas.toDataURL())).toBe(first);
   await seal.click();
@@ -78,6 +79,7 @@ test('holding the seal adds one burst per press and a click clears all prints', 
 });
 
 test('dragging cancels the seal hold and Space can stamp without vibration support', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
   await page.addInitScript(() => Object.defineProperty(navigator, 'vibrate', { value: undefined }));
   await page.goto('/');
   const seal = page.getByRole('button', { name: 'Stamp mode' });
@@ -89,7 +91,7 @@ test('dragging cancels the seal hold and Space can stamp without vibration suppo
   await expect(seal).toHaveAttribute('aria-pressed', 'false');
   await seal.focus();
   await page.keyboard.down('Space');
-  await expect(page.locator('header canvas')).toHaveCount(24);
+  await expect(page.locator('header canvas')).toHaveCount(42);
   await page.keyboard.up('Space');
   await expect(seal).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');
@@ -109,13 +111,13 @@ test('a touch hold prints within the viewport and retries blocked haptics on rel
   const touchPoints = [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }];
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints });
   const prints = page.locator('header canvas');
-  await expect(prints).toHaveCount(24);
+  await expect(prints).toHaveCount(19);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await expect(seal).toHaveAttribute('aria-pressed', 'true');
   await expect.poll(() => prints.evaluateAll(nodes => nodes.filter(node => {
     const rect = node.getBoundingClientRect();
     return rect.left >= 0 && rect.top >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight;
-  }).length)).toBe(24);
+  }).length)).toBe(19);
   await seal.tap();
   await expect(prints).toHaveCount(0);
   expect(await page.evaluate(() => window.pulses)).toEqual([20, 20, 10]);

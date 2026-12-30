@@ -7,7 +7,8 @@ import { scatter, tilt, type Impression } from "./stamp-scatter";
 import { useSealPress } from "./use-seal-press";
 import styles from "./name-stamp.module.css";
 
-const MAX_PRINTS = 100;
+// Keep at least two complete bursts even on the largest displays.
+const MAX_PRINTS = 160;
 
 function InkPrint({ stencil }: { stencil: Uint8ClampedArray }) {
   const canvas = useRef<HTMLCanvasElement>(null);
