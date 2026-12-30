@@ -8,6 +8,10 @@ test.beforeEach(async ({ page }) => {
 
 for (const width of [390, 1280]) {
   test(`homepage and thoughts layout at ${width}px`, async ({ page }) => {
+    const sealRequests = [];
+    page.on('request', request => {
+      if (request.url().endsWith('/white-name-stamp.svg')) sealRequests.push(request.url());
+    });
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     await expect(page.getByRole('heading', { name: "How's it going? I'm Matthew!" })).toBeVisible();
@@ -16,26 +20,55 @@ for (const width of [390, 1280]) {
     const recent = page.getByRole('region', { name: 'thoughts' });
     const recentLinks = await recent.locator('li a').evaluateAll(links => links.map(link => link.pathname));
     await expect(recent.locator('time').first()).toHaveText(/^[A-Z][a-z]{2} \d{4}$/);
-    await page.getByRole('img', { name: 'stamp of my name' }).evaluate(image => image.decode());
+    const seal = page.getByRole('img', { name: 'stamp of my name' });
+    await seal.evaluate(image => image.decode());
+    const sealTop = (await seal.boundingBox()).y;
+    // The two pages center the same reference height even when the bio wraps differently.
+    const referenceHeight = width === 390 ? 800 : 688;
+    expect(sealTop).toBe((page.viewportSize().height - referenceHeight) / 2);
+    await page.setViewportSize({ width, height: 1020 });
+    expect((await seal.boundingBox()).y).toBe(sealTop + 60);
+    await page.setViewportSize({ width, height: 900 });
     if (process.env.VISUAL_CHECK) await expect(page).toHaveScreenshot(`home-${width}.png`, { fullPage: true });
     await page.getByRole('link', { name: 'view all thoughts', exact: true }).click();
     await expect(page).toHaveURL('/thoughts');
     const archiveLinks = await page.locator('main li a').evaluateAll(links => links.map(link => link.pathname));
     expect(recentLinks).toEqual(archiveLinks.slice(0, 3));
-    await expect(page.getByRole('link', { name: 'beijing travel notes', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'japan travel notes', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Beijing travel notes', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Japan travel notes', exact: true })).toBeVisible();
+    const years = page.locator('main section');
+    for (const section of await years.all()) {
+      const year = await section.getByRole('heading').innerText();
+      const dates = section.locator('time');
+      await expect(dates.first()).toBeVisible();
+      for (const date of await dates.all()) {
+        expect((await date.getAttribute('datetime')).slice(0, 4)).toBe(year);
+        await expect(date).toHaveText(/^[A-Z][a-z]{2} \d{1,2}$/);
+      }
+    }
     await expect(page.locator('a[href="/library"]')).toHaveCount(0);
+    const home = page.getByRole('link', { name: 'home', exact: true });
+    await expect(home).toHaveText('');
+    await expect(home.locator('img')).toHaveAttribute('src', /^data:image\/svg\+xml/);
+    await expect(home.locator('img')).toHaveAttribute('loading', 'eager');
+    expect((await home.boundingBox()).y).toBe(sealTop);
+    await expect(page.getByLabel('Stamp mode')).toHaveCount(0);
     if (process.env.VISUAL_CHECK) await expect(page).toHaveScreenshot(`thoughts-${width}.png`, { fullPage: true });
+    await home.click();
+    await expect(page).toHaveURL('/');
+    await expect(page.getByRole('button', { name: 'Stamp mode' })).toBeVisible();
+    expect(sealRequests).toEqual([]);
   });
 }
 
 for (const [slug, title, date] of [
-  ['rambler-launch', 'Rambler made it onto Gboard!', '2026-08-30'],
+  ['rambler-launch', 'research is the journey', '2026-08-30'],
   ['figma', 'I joined Figma!', '2025-09-15'],
 ]) {
   test(`thoughts archive opens ${slug} with its title and date`, async ({ page }) => {
     await page.goto('/thoughts');
-    await page.getByRole('link', { name: title.toLowerCase(), exact: true }).click();
+    const row = page.getByRole('link', { name: title, exact: true });
+    await row.locator('time').click();
     await expect(page).toHaveURL(`/thoughts/${slug}`);
     await expect(page.locator('article h1')).toHaveText(title);
     await expect(page.locator('article time')).toHaveAttribute('datetime', date);

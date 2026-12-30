@@ -17,6 +17,16 @@
 }
 
 @layer components {
+  /* Center both seals against the same approximate homepage height.
+     The bio wraps to more lines on narrow phones. */
+  .index-page {
+    --home-height: 50rem;
+    padding-top: max(2rem, (100svh - var(--home-height)) / 2);
+  }
+  @media (min-width: 26rem) {
+    .index-page { --home-height: 43rem; }
+  }
+
   .ds-heading {
     margin: 0;
     font-size: var(--text-heading);

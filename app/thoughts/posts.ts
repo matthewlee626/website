@@ -8,7 +8,7 @@ export const posts: ThoughtPost[] = [
     visible: true,
     slug: "rambler-launch",
     writtenOn: "2026-08-30",
-    title: "Rambler made it onto Gboard!",
+    title: "research is the journey",
     description: "A writing tool we prototyped at Berkeley made it onto the Pixel 11 keyboard.",
   },
   {

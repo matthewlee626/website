@@ -52,7 +52,7 @@
 .impression:empty,
 .cursor {
   background-color: #ff563b;
-  mask: url("/white-name-stamp.svg") center / contain no-repeat;
+  mask: var(--seal-mask) center / contain no-repeat;
   pointer-events: none;
 }
 

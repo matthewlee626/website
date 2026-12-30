@@ -1,11 +1,13 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "@/lib/utils";
 
+const display = "text-[clamp(2rem,7vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em]";
+
 const variants = {
   default: "",
-  intro: "text-balance text-[clamp(2rem,7vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.03em]",
+  intro: `text-balance ${display}`,
   title: "text-[1.75rem] font-extrabold leading-[1.4] tracking-tight",
-  archive: "text-2xl font-extrabold tracking-tight",
+  archive: display,
 };
 
 type Props = Omit<ComponentPropsWithoutRef<"h1">, "style" | "className"> & {
