@@ -12,6 +12,7 @@
 }
 
 .seal {
+  --rebound-duration: 320ms;
   position: relative;
   z-index: 2;
   cursor: pointer;
@@ -44,10 +45,10 @@
 }
 
 .paper input { position: fixed; pointer-events: none; }
-.seal img { pointer-events: none; }
-.seal[data-mode="active"] img { opacity: 0; }
+/* The image supplies the ink stencil. Tint one mask so the strokes stay opaque. */
+.seal img { pointer-events: none; opacity: 0; }
 
-.seal[data-mode="active"]::after,
+.seal::after,
 .impression:empty,
 .cursor {
   background-color: #ff563b;
@@ -55,11 +56,13 @@
   pointer-events: none;
 }
 
-.seal[data-mode="active"]::after {
+.seal::after {
   content: "";
   position: absolute;
   inset: 0;
 }
+
+.seal:not([data-mode="active"])::after { background-color: var(--color-text); }
 
 .paper {
   position: absolute;
@@ -94,7 +97,7 @@
 }
 
 .seal[data-mode="clearing"] {
-  animation: rebound 320ms ease-out;
+  animation: rebound var(--rebound-duration) ease-out;
 }
 
 .paper[data-mode="clearing"] .impression {
@@ -104,6 +107,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .seal { transition: rotate 90ms ease-out; }
   .seal:active { transform: scale(.93); }
+  .seal::after { transition: background-color var(--rebound-duration) ease-out; }
+  /* Separate animation targets let an immediate second tap restart the wiggle. */
+  .seal[data-mode="active"]::after { animation: rebound var(--rebound-duration) ease-out; }
   .impression { animation: press 240ms ease-out; }
 }
 
