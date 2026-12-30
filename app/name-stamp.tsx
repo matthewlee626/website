@@ -34,6 +34,7 @@ export function NameStamp() {
   const active = mode === "active";
   const nativeSwitch = useSyncExternalStore(subscribe, supportsTouchSwitch, () => false);
   const Seal = nativeSwitch ? "span" : "button";
+  const Paper = nativeSwitch ? "label" : "div";
 
   useEffect(() => {
     if (!active) return;
@@ -50,7 +51,7 @@ export function NameStamp() {
     setMode("active");
   }
 
-  const { handlers, onToggle } = useSealPress(() => {
+  const { handlers, onToggle, switchAtStart } = useSealPress(() => {
     if (active) {
       navigator.vibrate?.(10);
       setMode("clearing");
@@ -64,7 +65,10 @@ export function NameStamp() {
     activate();
   });
 
-  function stamp(event: MouseEvent<HTMLDivElement>) {
+  function stamp(event: MouseEvent<HTMLElement>) {
+    // A label's native activation also bubbles a click from its switch.
+    if (event.target instanceof HTMLInputElement) return;
+    navigator.vibrate?.(10);
     const rect = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - rect.left) / rect.width) * 100;
     const y = event.clientY - rect.top;
@@ -96,7 +100,7 @@ export function NameStamp() {
             type="checkbox"
             role="switch"
             {...{ switch: "" }}
-            checked={active}
+            checked={switchAtStart ?? active}
             onChange={onToggle}
           />
         )}
@@ -111,10 +115,10 @@ export function NameStamp() {
         />
       </Seal>
       <span className="sr-only" id="stamp-instructions">
-        Hold the seal or Space to scatter stamps. Tap again or press Escape to clear.
+        Hold the seal or Space to scatter stamps every second. Tap again or press Escape to clear.
       </span>
       {mode !== "off" && (
-        <div
+        <Paper
           className={styles.paper}
           data-mode={mode}
           aria-hidden="true"
@@ -128,6 +132,7 @@ export function NameStamp() {
             if (cursor.current) cursor.current.hidden = true;
           }}
         >
+          {nativeSwitch && <input type="checkbox" {...{ switch: "" }} tabIndex={-1} />}
           {marks.map((mark, i) => (
             <span
               key={mark.id}
@@ -141,7 +146,7 @@ export function NameStamp() {
             </span>
           ))}
           {active && <span ref={cursor} hidden className={styles.cursor} style={{ rotate: `${angle}deg` }} />}
-        </div>
+        </Paper>
       )}
     </>
   );
