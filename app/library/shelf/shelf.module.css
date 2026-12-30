@@ -1,26 +1,17 @@
 .page {
   --book-scale: 1;
   position: relative;
-  height: calc(100svh - 64px);
-  min-height: 580px;
+  height: calc(100svh - 154px);
+  min-height: 510px;
   overflow: hidden;
   background: var(--color-canvas);
   color: var(--color-text);
   font-family: var(--font-body);
 }
 
-.header {
-  position: absolute;
-  top: var(--space-7);
-  left: var(--page-gutter);
-  z-index: var(--layer-shelf-header);
-  pointer-events: none;
-}
-
-
 .stage {
   position: absolute;
-  inset: 85px 0 195px;
+  inset: 40px 0 165px;
   perspective: 1800px;
   cursor: grab;
   touch-action: none;
@@ -115,8 +106,8 @@
 
 @media (max-width: 700px) {
   .page { --book-scale: .75; min-height: 520px; }
-  .header { top: 22px; }
-  .stage { inset: 80px 0 215px; }
+  .page { height: calc(100svh - 194px); }
+  .stage { inset: 28px 0 180px; }
   .footer { bottom: 24px; }
 }
 

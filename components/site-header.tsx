@@ -6,7 +6,7 @@ import styles from "./site-header.module.css";
 
 const labels: Record<string, string> = {
   "/thoughts": "thoughts", "/thoughts/beijing": "beijing",
-  "/thoughts/japan": "japan", "/thoughts/beijing/map": "map", "/thoughts/library": "library",
+  "/thoughts/japan": "japan", "/thoughts/beijing/map": "map", "/library": "library",
 };
 
 /** One breadcrumb bar for every route except the homepage. */

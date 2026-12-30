@@ -1,0 +1,72 @@
+.toolbar {
+  position: sticky;
+  top: 64px;
+  z-index: 30;
+  height: 90px;
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 390px) 1fr;
+  align-items: center;
+  gap: 24px;
+  padding-inline: var(--page-gutter);
+  background: var(--color-canvas);
+}
+.toolbar button, .catalog button { cursor: pointer; }
+.heading, .views, .views button, .search, .table th button { display: flex; align-items: center; }
+.heading { gap: 14px; white-space: nowrap; }
+.heading span, .table th, .grid small, .table td:nth-child(3) { color: var(--color-text-muted); font-size: 14px; }
+.search, .views { border: 1px solid #ffffff50; border-radius: 9px; height: 42px; background: #152d501f; }
+.search { gap: 10px; padding: 0 12px; color: var(--color-link); }
+.search:focus-within { border-color: white; }
+.search input { min-width: 0; flex: 1; outline: none; color: white; font-size: 16px; }
+.search input::placeholder { color: var(--color-text-muted); opacity: .9; }
+.search kbd { border: 1px solid #ffffff45; border-radius: 4px; padding: 0 6px; font-size: 12px; }
+.search button { padding: 9px; margin-right: -8px; }
+.views { justify-self: end; padding: 3px; gap: 2px; }
+.views button { justify-content: center; gap: 7px; height: 100%; padding-inline: 12px; border-radius: 6px; font-size: 14px; color: var(--color-link); }
+.views button:hover, .table tbody tr:hover, .table tbody tr:focus-within { background: #ffffff10; }
+.views [aria-current=true] { background: white; color: var(--color-canvas); }
+.catalog { width: min(1100px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding-bottom: 60px; }
+.table { width: 100%; table-layout: fixed; text-align: left; border-collapse: collapse; }
+.table tr { border-bottom: 1px solid var(--color-rule-subtle); position: relative; }
+.table th { font-weight: normal; position: sticky; top: 154px; background: var(--color-canvas); z-index: 2; }
+.table th button { gap: 6px; height: 44px; }
+.table th button:hover, .table th:not([aria-sort=none]) { color: white; }
+.table th:first-child { width: 68px; }
+.table th:nth-child(3) { width: 34%; }
+.table th:last-child { width: 30px; }
+.table td { padding-block: 10px; overflow-wrap: anywhere; }
+.table td:nth-child(2) button { text-align: left; padding-right: 16px; }
+.table td button::after { content: ''; position: absolute; inset: 0; }
+.table td:last-child { color: var(--color-link); }
+.thumb { overflow: hidden; display: block; position: relative; box-shadow: 1px 3px 7px #10213a55; }
+.thumb img { display: block; width: 100%; height: 100%; }
+.table .thumb { height: 46px; max-width: 54px; margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 40px 28px; padding-top: 16px; }
+.grid button { display: grid; grid-template-rows: 200px auto 1fr; gap: 5px; line-height: 1.35; text-align: left; }
+.grid .thumb { align-self: end; height: auto; width: 100%; margin-bottom: 10px; transition: transform .18s ease; box-shadow: 2px 7px 12px #11233d66; }
+@media (prefers-reduced-motion: no-preference) { .grid button:hover .thumb { transform: translateY(-5px); } }
+.empty { padding: 15vh 0; text-align: center; }
+.empty button { color: var(--color-link); text-decoration: underline; margin-top: 8px; }
+@media (max-width: 980px) {
+  .toolbar { grid-template-columns: auto 1fr auto; gap: 16px; }
+  .views button { padding-inline: 9px; }
+}
+@media (max-width: 820px) {
+  .views button span { display: none; }
+  .views button { width: 38px; }
+}
+@media (max-width: 700px) {
+  .toolbar { grid-template-columns: 1fr auto; padding-block: 16px; gap: 14px 6px; height: 130px; }
+  .search { grid-row: 2; grid-column: 1/-1; }
+  .search kbd { display: none; }
+  .heading { gap: 8px; }
+  .heading span { font-size: 12px; white-space: normal; }
+  .views button { width: 33px; }
+  .table th { top: 194px; }
+  .table th:first-child { width: 46px; }
+  .table .thumb { height: 38px; max-width: 36px; margin: 0; }
+  .table th:last-child { width: 18px; }
+  .table td { font-size: 14px; }
+  .table td:nth-child(3) { font-size: 13px; padding-right: 5px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(min(130px, 45%), 1fr)); gap: 24px 16px; }
+}

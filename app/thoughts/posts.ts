@@ -12,13 +12,6 @@ export const posts: ThoughtPost[] = [
     description: "Explore Beijing’s history, food, and neighborhoods with my travel notes and an interactive map.",
   },
   {
-    visible: false,
-    slug: "library",
-    writtenOn: "2026-08-26",
-    title: "Library",
-    description: "Browse my bookshelf, from design and political economy to science fiction.",
-  },
-  {
     visible: true,
     slug: "japan",
     writtenOn: "2026-02-21",

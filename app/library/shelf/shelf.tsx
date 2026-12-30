@@ -1,6 +1,5 @@
 "use client";
 
-import { PageLayout } from "@/components/page-layout";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { wheelDistance, dragDistance, popOutProgress, centralShelfOffsets, SHELF_SLOPE } from "./geometry";
@@ -20,7 +19,7 @@ export type ShelfBook = {
   window?: { x: number; y: number; width: number; height: number };
 };
 
-function imageStyle(book: ShelfBook): CSSProperties | undefined {
+export function imageStyle(book: ShelfBook): CSSProperties | undefined {
   const crop = book.window;
   if (!crop) return;
   return {
@@ -39,7 +38,7 @@ export default function Shelf({ books, initial = Math.min(6, books.length - 1) }
   const position = rail.positionAt(focusDistance);
   const [dragging, setDragging] = useState(false);
   const [viewport, setViewport] = useState({ width: 1200, scale: 1 });
-  const pageRef = useRef<HTMLElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const drag = useRef<{ x: number; y: number; position: number; moved: boolean; touch: boolean; pointerId: number; movement: number } | null>(null);
   const suppressClick = useRef(false);
@@ -176,7 +175,7 @@ export default function Shelf({ books, initial = Math.min(6, books.length - 1) }
   }
 
   return (
-    <PageLayout ref={pageRef} className={styles.page} title="library" headerClassName={styles.header}>
+    <div ref={pageRef} className={styles.page}>
 
       <section
         ref={stageRef}
@@ -256,6 +255,6 @@ export default function Shelf({ books, initial = Math.min(6, books.length - 1) }
         </div>
         <button className={styles.next} type="button" onClick={() => select(current + 1)} aria-label="Next book">→</button>
       </footer>
-    </PageLayout>
+    </div>
   );
 }
