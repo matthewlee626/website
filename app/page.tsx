@@ -1,7 +1,9 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { visiblePosts } from "@/app/thoughts/posts";
 import { PostDate } from "@/components/posts/post-date";
 import { NameStamp } from "./name-stamp";
+import { sealSrc } from "./seal-src";
 import { pageMetadata } from "./site-metadata";
 import Link from "next/link";
 import { GitHubLogoIcon, LinkedInLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";
@@ -18,9 +20,12 @@ const profiles = [
 
 export default function Home() {
   return (
-    <main className="relative flex min-h-svh flex-col items-center justify-center px-6 py-8 lowercase sm:px-10 sm:py-14">
-      <header className="mb-6 flex w-full max-w-[34rem] items-center justify-between sm:mb-8">
-        <NameStamp />
+    <main className="index-page relative flex min-h-svh flex-col items-center px-6 pb-8 lowercase sm:px-10">
+      <header
+        className="mb-6 flex w-full max-w-[34rem] items-center justify-between sm:mb-8"
+        style={{ "--seal-mask": `url("${sealSrc}")` } as CSSProperties}
+      >
+        <NameStamp src={sealSrc} />
         <nav aria-label="Social profiles" className="-mr-3 flex gap-1">
           {profiles.map(({ name, href, Icon }) => (
             <Link

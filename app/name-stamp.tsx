@@ -24,7 +24,7 @@ function InkPrint({ stencil }: { stencil: Uint8ClampedArray }) {
   return <canvas ref={canvas} width={INK_SIZE} height={INK_SIZE} />;
 }
 
-export function NameStamp() {
+export function NameStamp({ src }: { src: string }) {
   const [mode, setMode] = useState<"off" | "active" | "clearing">("off");
   const [marks, setMarks] = useState<Impression[]>([]);
   const [angle, setAngle] = useState(-7);
@@ -99,11 +99,12 @@ export function NameStamp() {
         )}
         <Image
           ref={seal}
-          src="/white-name-stamp.svg"
+          src={src}
           alt={nativeSwitch ? "" : "stamp of my name"}
           width={68}
           height={68}
-          priority
+          loading="eager"
+          decoding="sync"
         />
       </Seal>
       {mode !== "off" && (
