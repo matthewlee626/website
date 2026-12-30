@@ -82,7 +82,7 @@ export default function Home() {
               >
                 {post.title}
               </Link>
-              <PostDate date={post.writtenOn} monthOnly />
+              <PostDate date={post.writtenOn} format="monthYear" />
             </li>
           ))}
         </ul>

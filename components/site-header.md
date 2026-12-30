@@ -2,7 +2,7 @@
 
 [Source](site-header.tsx) · [Styles](site-header.module.css) · [Root layout](../app/layout.tsx)
 
-Mount once above the route content in the root layout. The homepage supplies its own seal and social navigation.
+Mount once above the route content in the root layout. The seal on the thoughts index links home. Only the homepage seal activates stamp mode. Individual posts still use breadcrumbs.
 
 ```tsx
 <body>

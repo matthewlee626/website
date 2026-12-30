@@ -5,14 +5,14 @@ import { usePathname } from "next/navigation";
 import styles from "./site-header.module.css";
 
 const labels: Record<string, string> = {
-  "/thoughts": "thoughts", "/thoughts/beijing": "beijing",
+  "/thoughts/beijing": "beijing",
   "/thoughts/japan": "japan", "/thoughts/beijing/map": "map", "/library": "library",
 };
 
-/** One breadcrumb bar for every route except the homepage. */
+/** The homepage and thoughts index have their own navigation. */
 export function SiteHeader() {
   const pathname = usePathname();
-  if (!pathname || pathname === "/") return null;
+  if (!pathname || pathname === "/" || pathname === "/thoughts") return null;
   const segments = pathname.split("/").filter(Boolean);
   const crumbs = [
     { href: "/", label: "home" },
