@@ -3,12 +3,9 @@
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { INK_SIZE, makeStencil, printInk } from "./stamp-ink";
-import { scatter, tilt, type Impression } from "./stamp-scatter";
+import { MAX_PRINTS, scatter, tilt, type Impression } from "./stamp-scatter";
 import { useSealPress } from "./use-seal-press";
 import styles from "./name-stamp.module.css";
-
-// Keep at least two complete bursts even on the largest displays.
-const MAX_PRINTS = 160;
 
 // WebKit can give a native tick on a direct switch toggle. It controls the timing.
 const subscribe = () => () => {};
@@ -30,11 +27,27 @@ export function NameStamp() {
   const [angle, setAngle] = useState(-7);
   const cursor = useRef<HTMLSpanElement>(null);
   const seal = useRef<HTMLImageElement>(null);
+  const selectionTarget = useRef<HTMLSpanElement>(null);
   const [stencil, setStencil] = useState<Uint8ClampedArray | null>(null);
   const active = mode === "active";
   const nativeSwitch = useSyncExternalStore(subscribe, supportsTouchSwitch, () => false);
-  const Seal = nativeSwitch ? "span" : "button";
+  const Seal = nativeSwitch ? "label" : "button";
   const Paper = nativeSwitch ? "label" : "div";
+
+  useEffect(() => {
+    if (!nativeSwitch) return;
+    // Let iOS start word selection, then dismiss only the seal's own selection.
+    function dismissSelection() {
+      const target = selectionTarget.current;
+      const selection = document.getSelection();
+      if (!target || !selection || selection.isCollapsed) return;
+      if (target.contains(selection.anchorNode) && target.contains(selection.focusNode)) {
+        selection.removeAllRanges();
+      }
+    }
+    document.addEventListener("selectionchange", dismissSelection);
+    return () => document.removeEventListener("selectionchange", dismissSelection);
+  }, [nativeSwitch]);
 
   useEffect(() => {
     if (!active) return;
@@ -51,7 +64,7 @@ export function NameStamp() {
     setMode("active");
   }
 
-  const { handlers, onToggle, switchAtStart } = useSealPress(() => {
+  const { handlers, onToggle, switchAtStart } = useSealPress(nativeSwitch, () => {
     if (active) {
       navigator.vibrate?.(10);
       setMode("clearing");
@@ -60,8 +73,7 @@ export function NameStamp() {
       activate();
     }
   }, button => {
-    const previous = active ? marks : [];
-    setMarks([...previous, ...scatter(button, previous)].slice(-MAX_PRINTS));
+    setMarks(scatter(button, active ? marks : []));
     activate();
   });
 
@@ -113,6 +125,7 @@ export function NameStamp() {
           draggable={false}
           priority
         />
+        {nativeSwitch && <span ref={selectionTarget} className={styles.selectionTarget} aria-hidden="true">印</span>}
       </Seal>
       <span className="sr-only" id="stamp-instructions">
         Hold the seal or Space to scatter stamps every second. Tap again or press Escape to clear.
