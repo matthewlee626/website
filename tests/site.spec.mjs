@@ -241,8 +241,11 @@ for (const width of [390, 1084]) {
 
 test('library search carries results across views and opens the selected book', async ({ page }) => {
   await page.goto('/library');
-  await page.getByRole('button', { name: 'search', exact: true }).click();
-  await page.getByRole('textbox', { name: 'Search by title or author' }).fill('soren iverson');
+  const search = page.getByRole('textbox', { name: 'Search by title or author' });
+  await search.fill('embrace');
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(search).toHaveValue('');
+  await search.fill('soren iverson');
   await expect(page.getByRole('row')).toHaveCount(2);
   await page.getByRole('button', { name: 'covers', exact: true }).click();
   await page.getByRole('button', { name: /Can You Imagine/ }).click();

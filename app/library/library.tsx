@@ -28,19 +28,17 @@ function Thumbnail({ book, large = false }: { book: ShelfBook; large?: boolean }
 
 export default function Library({ books, initial = 6 }: { books: ShelfBook[]; initial?: number }) {
   const [view, setView] = useState<View>("shelf");
-  const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<{ field: Field; reverse: boolean }>({ field: "title", reverse: false });
   const [selection, setSelection] = useState({ index: initial, revision: 0 });
   const input = useRef<HTMLInputElement>(null);
-  const searchButton = useRef<HTMLButtonElement>(null);
   const shelfButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
       if (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey && event.target !== input.current) {
         event.preventDefault();
-        setSearching(true);
+        input.current?.focus();
         input.current?.select();
       }
     }
@@ -55,15 +53,14 @@ export default function Library({ books, initial = 6 }: { books: ShelfBook[]; in
   }).sort((a, b) => a[sort.field].localeCompare(b[sort.field], "en", { sensitivity: "base", numeric: true }) * (sort.reverse ? -1 : 1));
 
   function changeView(next: View) {
-    if (next === "shelf") { setQuery(""); setSearching(false); }
+    if (next === "shelf") setQuery("");
     setView(next);
     window.scrollTo(0, 0);
   }
 
-  function closeSearch() {
+  function clearSearch() {
     setQuery("");
-    setSearching(false);
-    requestAnimationFrame(() => searchButton.current?.focus({ preventScroll: true }));
+    input.current?.focus();
   }
 
   function openBook(book: ShelfBook) {
@@ -84,22 +81,20 @@ export default function Library({ books, initial = 6 }: { books: ShelfBook[]; in
           {name}
         </button>)}
       </div>
-      {searching ? <div className={styles.search}>
+      <div className={styles.search}>
         <MagnifyingGlassIcon width={18} height={18} />
-        <input ref={input} autoFocus aria-label="Search by title or author" placeholder="search by title or author" value={query}
+        <input ref={input} aria-keyshortcuts="/" aria-label="Search by title or author" placeholder="search by title or author" value={query}
           onChange={event => {
             if (view === "shelf" && event.target.value) setView("table");
             setQuery(event.target.value);
             window.scrollTo(0, 0);
           }}
           onKeyDown={event => {
-            if (event.key === "Escape") closeSearch();
+            if (event.key === "Escape") clearSearch();
             if (event.key === "Enter" && query.trim() && results.length) openBook(results[0]);
           }} />
-        <button aria-label="Close search" onClick={closeSearch}><Cross2Icon /></button>
-      </div> : <button ref={searchButton} className={styles.trigger} aria-keyshortcuts="/" onClick={() => setSearching(true)}>
-        <MagnifyingGlassIcon width={17} height={17} />search
-      </button>}
+        <button aria-label="Clear search" onClick={clearSearch}><Cross2Icon /></button>
+      </div>
     </header>
     <Activity mode={view === "shelf" ? "visible" : "hidden"}>
       <Shelf key={selection.revision} books={books} initial={selection.index} />
