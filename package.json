@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint app components lib tests *.mjs tailwind.config.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test scripts/test-travel-rich-text.cjs scripts/test-beijing-coordinates.mjs scripts/test-library-shelf.cjs",
+    "test": "node --import tsx --test scripts/test-travel-rich-text.cjs scripts/test-beijing-coordinates.mjs scripts/test-library-shelf.cjs scripts/test-ui.mjs",
     "test:e2e": "playwright test",
     "test:visual": "VISUAL_CHECK=1 playwright test --grep \"homepage and thoughts\""
   },
