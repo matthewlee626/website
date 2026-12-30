@@ -549,5 +549,59 @@
     "locationSource": "https://songmontofficial.com/zh/pages/our-locations",
     "coordinateSource": "https://maps.apple.com/place?auid=1118850530462148&lsp=57879",
     "precision": "venue"
+  },
+  {
+    "id": "76",
+    "name": "Beijing Capital International Airport (北京首都国际机场, PEK)",
+    "area": "Airports",
+    "coordinates": [116.5938, 40.0803],
+    "coordinateSystem": "wgs84",
+    "category": "airport",
+    "aliases": ["Capital Airport"],
+    "note": "About 30 minutes on the Airport Express to Dongzhimen on the east side of the 2nd ring road, or 40–60 minutes by car to get inside the 2nd ring road.",
+    "locationSource": "https://mapcarta.com/Beijing_Capital_International_Airport",
+    "precision": "area"
+  },
+  {
+    "id": "77",
+    "name": "Beijing Daxing International Airport (北京大兴国际机场, PKX)",
+    "area": "Airports",
+    "coordinates": [116.4098, 39.51],
+    "coordinateSystem": "wgs84",
+    "category": "airport",
+    "aliases": ["Daxing Airport"],
+    "note": "19 minutes on the Airport Express to Caoqiao just south of the 3rd ring road, or 60–90 minutes by car to get inside the 2nd ring road.",
+    "locationSource": "https://mapcarta.com/Beijing_Daxing_International_Airport",
+    "precision": "area"
+  },
+  {
+    "id": "78",
+    "name": "Dongzhimen (东直门)",
+    "area": "Airport Express stations",
+    "coordinates": [116.42761, 39.9397],
+    "coordinateSystem": "wgs84",
+    "category": "station",
+    "contextRoute": "ring-3",
+    "aliases": ["Dongzhimen (东直门)"],
+    "mapLabel": "Dongzhimen",
+    "labelSide": "right",
+    "note": "On the east side of the 2nd ring road, about 30 minutes from Capital Airport on the Airport Express.",
+    "locationSource": "https://mapcarta.com/24883898",
+    "precision": "venue"
+  },
+  {
+    "id": "79",
+    "name": "Caoqiao (草桥)",
+    "area": "Airport Express stations",
+    "coordinates": [116.34254, 39.84614],
+    "coordinateSystem": "wgs84",
+    "category": "station",
+    "contextRoute": "ring-3",
+    "aliases": ["Caoqiao (草桥)"],
+    "mapLabel": "Caoqiao",
+    "labelSide": "left",
+    "note": "Just south of the 3rd ring road, 19 minutes from Daxing Airport on the Airport Express.",
+    "locationSource": "https://mapcarta.com/W736842220",
+    "precision": "venue"
   }
 ]

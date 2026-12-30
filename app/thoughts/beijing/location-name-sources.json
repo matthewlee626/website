@@ -249,6 +249,31 @@
       "source": "https://www.openstreetmap.org/node/7805044408",
       "status": "verified"
     },
+    "olympic green": {
+      "name": "北京奥林匹克公园",
+      "source": "https://www.openstreetmap.org/node/4807307421",
+      "status": "verified"
+    },
+    "tianning temple": {
+      "name": "天宁寺",
+      "source": "https://www.openstreetmap.org/way/532740640",
+      "status": "verified"
+    },
+    "niujie": {
+      "name": "牛街",
+      "source": "https://www.openstreetmap.org/way/30784907",
+      "status": "verified"
+    },
+    "tanzhe temple": {
+      "name": "潭柘寺",
+      "source": "https://www.openstreetmap.org/way/537178957",
+      "status": "verified"
+    },
+    "simatai": {
+      "name": "司马台",
+      "source": "https://www.openstreetmap.org/way/33425432",
+      "status": "verified"
+    },
     "quanjude": {
       "name": "全聚德",
       "source": "https://www.openstreetmap.org/node/4301877989",

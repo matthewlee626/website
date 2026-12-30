@@ -98,7 +98,7 @@
       116.4119567,
       39.8997371
     ],
-    "note": "My usual base. Lots of Heytea; Taohua Yin Alley and Cuihualao are my tasty nearby picks.",
+    "note": "Lots of Heytea; Taohua Yin Alley and Cuihualao are my tasty nearby picks.",
     "locationSource": "https://www.openstreetmap.org/node/5430420858",
     "coordinateSystem": "wgs84",
     "category": "area"
@@ -490,6 +490,72 @@
     ],
     "note": "My Great Wall option for an easy high-speed rail trip, with bigger crowds.",
     "locationSource": "https://www.openstreetmap.org/node/7805044408",
+    "coordinateSystem": "wgs84",
+    "category": "history"
+  },
+  {
+    "id": "71",
+    "name": "Olympic Green",
+    "area": "Northern Chaoyang",
+    "coordinates": [
+      116.3875469,
+      39.9930402
+    ],
+    "note": "Worth a detour from Haidian if you’re into contemporary architecture. Look for the Bird’s Nest and the Water Cube.",
+    "locationSource": "https://www.openstreetmap.org/node/4807307421",
+    "coordinateSystem": "wgs84",
+    "category": "park"
+  },
+  {
+    "id": "72",
+    "name": "Tianning Temple",
+    "area": "Places I’d like to visit next",
+    "coordinates": [
+      116.3397644,
+      39.8937431
+    ],
+    "note": "A 13-story pagoda from the Liao Dynasty that’s over 900 years old.",
+    "locationSource": "https://www.openstreetmap.org/way/532740640",
+    "coordinateSystem": "wgs84",
+    "category": "history"
+  },
+  {
+    "id": "73",
+    "name": "Niujie",
+    "area": "Places I’d like to visit next",
+    "coordinates": [
+      116.35841,
+      39.88446
+    ],
+    "note": "A Hui Muslim neighborhood southwest of Xuanwumen where I’d love to spend an afternoon eating.",
+    "locationSource": "https://www.openstreetmap.org/way/30784907",
+    "precision": "area",
+    "coordinateSystem": "wgs84",
+    "category": "area"
+  },
+  {
+    "id": "74",
+    "name": "Tanzhe Temple",
+    "area": "Places I’d like to visit next",
+    "coordinates": [
+      116.0247669,
+      39.9043874
+    ],
+    "note": "Founded in 307 AD. I’d love to see the golden ginkgo leaves against the red temple walls in the fall.",
+    "locationSource": "https://www.openstreetmap.org/way/537178957",
+    "coordinateSystem": "wgs84",
+    "category": "history"
+  },
+  {
+    "id": "75",
+    "name": "Great Wall · Simatai",
+    "area": "Places I’d like to visit next",
+    "coordinates": [
+      117.2840971,
+      40.6587145
+    ],
+    "note": "Angelina’s pick for fewer crowds. Hike the steep, rugged section by day or take the cable car up for a short walk at night.",
+    "locationSource": "https://www.openstreetmap.org/way/33425432",
     "coordinateSystem": "wgs84",
     "category": "history"
   }

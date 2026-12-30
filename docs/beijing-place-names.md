@@ -51,6 +51,11 @@ Checked 2026-09-06. Simplified Chinese is shown only for named locations with a 
 | mutianyu | 慕田峪 | [source](https://www.openstreetmap.org/way/756859585) · verified |
 | great wall | 长城 | [source](https://www.openstreetmap.org/way/756859585) · verified |
 | badaling | 八达岭 | [source](https://www.openstreetmap.org/node/7805044408) · verified |
+| olympic green | 北京奥林匹克公园 | [source](https://www.openstreetmap.org/node/4807307421) · verified |
+| tianning temple | 天宁寺 | [source](https://www.openstreetmap.org/way/532740640) · verified |
+| niujie | 牛街 | [source](https://www.openstreetmap.org/way/30784907) · verified |
+| tanzhe temple | 潭柘寺 | [source](https://www.openstreetmap.org/way/537178957) · verified |
+| simatai | 司马台 | [source](https://www.openstreetmap.org/way/33425432) · verified |
 | quanjude | 全聚德 | [source](https://www.openstreetmap.org/node/4301877989) · verified |
 | muji hotel | 北京无印良品酒店 | [source](https://www.openstreetmap.org/node/5960536786) · verified |
 | donglaishun | 东来顺 | [source](https://www.openstreetmap.org/node/5785996553) · verified |
@@ -117,3 +122,12 @@ Checked 2026-09-06. Simplified Chinese is shown only for named locations with a 
 | zhongguancun | 中关村 | [source](https://open.beijing.gov.cn/html/haidian/tsyq/2026/8/1785998955373.html) · verified |
 | wudaokou | 五道口 | [source](https://open.beijing.gov.cn/html/haidian/tsyq/2026/8/1785998955373.html) · verified |
 | haidian | 海淀 | [source](https://open.beijing.gov.cn/html/haidian/tsyq/2026/8/1785998955373.html) · verified |
+
+## Ring roads
+
+The five paths in `app/thoughts/beijing/ring-roads.json` are derived from
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). The 2026-12-30
+Overpass extract covers motorway and trunk ways in (39.60, 116.03, 40.22, 116.86).
+Each closed path follows one carriageway, including connecting bridge segments.
+Coordinates use WGS84 and are simplified to 0.00012 degrees for overview display.

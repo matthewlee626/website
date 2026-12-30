@@ -1,5 +1,7 @@
 // Shared line icons use currentColor, including the selected marker state.
 const icons = {
+  station: { label: "Metro station", paths: ["M5 6Q5 3 8 3H16Q19 3 19 6V15Q19 18 16 18H8Q5 18 5 15ZM5 11H19M9 18L6 21M15 18L18 21M9 14.5H9.1M15 14.5H15.1"] },
+  airport: { label: "Airport", paths: ["M10.5 9V4a1.5 2 0 0 1 3 0v5l8 5v2l-8-2.5V18l3 2v2L12 21l-4.5 1v-2l3-2v-4.5l-8 2.5v-2Z"] },
   food: { label: "Food", paths: ["M4 3v5a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 3-3 6-3 9h5V3h-2ZM19 12v9"] },
   coffee: { label: "Coffee / tea", paths: ["M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8ZM17 9h2a3 3 0 0 1 0 6h-2M3 21h16M7 3v2M11 2v3M15 3v2"] },
   bar: { label: "Bar", paths: ["M7 3h10l1 6a6 6 0 0 1-12 0l1-6ZM6 9h12M12 15v6M8 21h8"] },

@@ -1,6 +1,12 @@
 {
   "intro": "When I think of a city I could tourist for weeks, only a few cities come to mind. New York, London, Paris, and Tokyo rank among the top, but Beijing might just take the win. It is just an odd encapsulation of the past 1000 years of Chinese history, and while perhaps not the trendiest of cities, it has a great deal of curious charm for those who look. I’m very much a geography person, and I see travel through a somewhat odd lens of trying to explore as much of a map as possible. I’m hoping that through some of this digging, I can provide some curious gems of insight!",
-  "geography": "Beijing, being the imperial capital of past and present, is a city defined first and foremost by concentric rings. The 1st Ring is the Forbidden Palace walls, the 2nd is the freeway that sits on the path of the old city walls, and the 3rd-6th move outward. When I was born, outside the 3rd Ring Road would have been quite remote. Now, there are apartments well into the 5th Ring Road and beyond. All this is to say that moving in between locations can easily be 1 hr+ if you try to race across the city. Group attractions carefully!",
+  "geography": "Beijing, being the imperial capital of past and present, is a city defined first and foremost by concentric rings. The 1st Ring is the Forbidden Palace walls, the 2nd ring road is the freeway that sits on the path of the old city walls, and the 3rd, 4th, 5th, and 6th ring roads move outward. When I was born, outside the 3rd ring road would have been quite remote. Now, there are apartments well into the 5th ring road and beyond. All this is to say that moving in between locations can easily be 1 hr+ if you try to race across the city. Group attractions carefully! In fact, even Beijing’s two airports are almost 70 km apart!",
+  "airports": {
+    "routes": [
+      "From **Capital Airport** (首都机场, PEK) in the northeast, the Airport Express takes about 30 minutes to Dongzhimen (东直门) on the east side of the 2nd ring road. By car, I’d budget 40–60 minutes to get inside the 2nd ring road.",
+      "From **Daxing Airport** (大兴机场, PKX) way down south, the Airport Express gets you to Caoqiao (草桥), just south of the 3rd ring road, in 19 minutes! By car, I’d budget 60–90 minutes to get inside the 2nd ring road."
+    ]
+  },
   "history": [
     "Beijing’s history as a city spans over 3,000 years. One important early settlement was Ji (蓟), which became the capital of Yan (燕), one of the major powers of the Warring States period. For much of the next millennium, the area remained an important northern outpost, albeit far from imperial courts based in cities such as Luoyang and Chang’an (modern Xi’an).",
     "The story of Beijing as an imperial capital begins with the southward expansion of northern tribes. The Khitan-led Liao (辽) made the city Nanjing (南京) in 938, and the Jurchen-led Jin (金) then expanded it into Zhongdu (中都) in 1153. Later, Kublai Khan began building a new capital nearby in 1267. Named Dadu (大都) in 1272, it became the imperial seat of the Yuan (元).",
@@ -60,11 +66,11 @@
         },
         {
           "type": "bullet",
-          "text": "**The Ming Dynasty City Wall Relics**: Remember how the 2nd Ring Road was built over the city walls? Most were taken down in the 50s and 60s in the name of city planning after having been in a somewhat dilapidated state, but this section was preserved as it lines one side of the Beijing Railway station. Fun place to see the different trains pass."
+          "text": "**The Ming Dynasty City Wall Relics**: Remember how the 2nd ring road was built over the city walls? Most were taken down in the 50s and 60s in the name of city planning after having been in a somewhat dilapidated state, but this section was preserved as it lines one side of the Beijing Railway station. Fun place to see the different trains pass."
         },
         {
           "type": "bullet",
-          "text": "**Chongwenmen**: Where I stay lol. Like three Heyteas. **Taohua Yin Alley** and **Cuihualou** are pretty tasty."
+          "text": "**Chongwenmen**: Like three Heyteas. **Taohua Yin Alley** and **Cuihualou** are pretty tasty."
         },
         {
           "type": "bullet",
@@ -118,7 +124,7 @@
       "blocks": [
         {
           "type": "bullet",
-          "text": "**Miaoying Temple**: built in 1279 in the Yuan Dynasty, the oldest and largest pagoda. For a sick picture, look along the alleyway next to the % Arabica here. There’s also a cat cafe and a bookstore here."
+          "text": "**Miaoying Temple**: The big white pagoda here dates back to 1279, during the Yuan Dynasty. For a sick picture, look along the alleyway next to the % Arabica here. There’s also a cat cafe and a bookstore here."
         },
         {
           "type": "bullet",
@@ -194,6 +200,10 @@
         {
           "type": "bullet",
           "text": "wudaokou is a fun gathering place for students in the universities in the area. Catail Backyard is a sick bar. Laohuihui has yummy beef and lamb dumplings. Long Time Ago for amazing cumin lamb skewers and the viral forehead cold pack. Bistro Na features imperial cuisine (has a branch here)."
+        },
+        {
+          "type": "bullet",
+          "text": "**Olympic Green** could be worth it if you are in the area and enjoy contemporary architecture like the Bird’s Nest (鸟巢) and the Water Cube (水立方)!"
         }
       ]
     },
@@ -223,6 +233,29 @@
         {
           "type": "bullet",
           "text": "In Beijing there are so many tea and coffee chain places. Heytea (喜茶), Chagee (霸王茶姬), Auntea Jenny (沪上阿姨), Naixue (奈雪的茶), Cotti (库迪咖啡), Manner (MANNER咖啡), and Chabaidao (茶百道) are all everywhere!"
+        }
+      ]
+    },
+    {
+      "id": "visit-next",
+      "title": "places i’d like to visit next",
+      "blocks": [
+        {
+          "type": "bullet",
+          "text": "**Tianning Temple** has a [13-story pagoda](https://en.wikipedia.org/wiki/Tianning_Temple_%28Beijing%29) from the Liao Dynasty that’s over 900 years old!"
+        },
+        {
+          "type": "bullet",
+          "text": "**Niujie** is a Hui Muslim neighborhood southwest of Xuanwumen (宣武门). Would love to spend an afternoon eating yummy food around here."
+        },
+        {
+          "type": "bullet",
+          "text": "**Tanzhe Temple** dates all the way back to 307 AD! There’s even an old saying, 「先有潭柘寺，后有北京城」 (first came Tanzhe, then came Beijing). Would go in the fall when the leaves of the thousand-year-old ginkgo turn bright yellow against the red temple walls. Looks absolutely gorgeous."
+        },
+        {
+          "type": "bullet",
+          "text": "**Simatai** is a friend’s pick for the Great Wall (thanks Angelina!). To quote,",
+          "quote": "great if you want to avoid crowds, have a daytime & nighttime hike of the great wall, but you need decent physical fitness (more steep & rugged than the other renovated sections)"
         }
       ]
     }
