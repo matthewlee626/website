@@ -31,13 +31,13 @@ export default function ThoughtsPage() {
               <h2 className="mb-2 flex items-center gap-4 text-xl font-extrabold tracking-tight after:h-px after:flex-1 after:bg-white/28">
                 {year}
               </h2>
-              <ul>
+              <ul className="py-0.5">
                 {posts.map(post => (
                   <li key={post.slug}>
                     <Link
                       href={`/thoughts/${post.slug}`}
                       aria-labelledby={post.slug}
-                      className="group flex min-h-12 items-baseline justify-between gap-4 py-3 text-[1.0625rem] leading-normal sm:text-lg"
+                      className="group flex min-h-11 items-baseline justify-between gap-4 py-2.5 text-[1.0625rem] leading-normal sm:text-lg"
                     >
                       <span id={post.slug} className="min-w-0 wrap-anywhere underline decoration-white/45 underline-offset-3 group-hover:decoration-white">
                         {post.title}
