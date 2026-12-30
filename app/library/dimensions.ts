@@ -1,5 +1,5 @@
 import frontEstimates from "./physical-dimensions.json";
-import spineEstimates from "./prototype/spine-estimates.json";
+import spineEstimates from "./shelf/spine-estimates.json";
 import catalogue from "./catalogue-dimensions.json";
 
 export type BookDimensions = {

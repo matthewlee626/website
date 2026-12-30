@@ -254,16 +254,6 @@
     "source": "https://openlibrary.org/works/OL19747355W"
   },
   {
-    "title": "Too Much and Never Enough",
-    "author": "Mary L. Trump",
-    "slug": "28-too-much-and-never-enough",
-    "cover": "/library/covers/28-too-much-and-never-enough.webp",
-    "width": 331,
-    "height": 500,
-    "source": "https://openlibrary.org/works/OL20870755W",
-    "hidden": true
-  },
-  {
     "title": "John Adams",
     "author": "David McCullough",
     "slug": "29-john-adams",
@@ -823,14 +813,14 @@
     "height": 450,
     "source": "https://openlibrary.org/isbn/9783791389905"
   },
-{
-  "title": "Vitra: The Anatomy of a Design Company",
-  "author": "Deyan Sudjic, with contributions by Karen Stein and Iwan Baan",
-  "isbn": "9781837290000",
-  "slug": "88-vitra-the-anatomy-of-a-design-company",
-  "cover": "/library/covers/88-vitra-the-anatomy-of-a-design-company.webp",
-  "width": 600,
-  "height": 600,
-  "source": "https://www.phaidon.com/en-us/products/vitra"
-}
+  {
+    "title": "Vitra: The Anatomy of a Design Company",
+    "author": "Deyan Sudjic, with contributions by Karen Stein and Iwan Baan",
+    "isbn": "9781837290000",
+    "slug": "88-vitra-the-anatomy-of-a-design-company",
+    "cover": "/library/covers/88-vitra-the-anatomy-of-a-design-company.webp",
+    "width": 600,
+    "height": 600,
+    "source": "https://www.phaidon.com/en-us/products/vitra"
+  }
 ]

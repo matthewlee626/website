@@ -1,4 +1,4 @@
-import Shelf from "@/app/library/prototype/shelf";
+import Shelf from "@/app/library/shelf/shelf";
 import { shuffledShelfBooks } from "@/app/library/shelf-books";
 import { postMetadata } from "@/app/site-metadata";
 

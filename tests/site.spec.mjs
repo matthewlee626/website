@@ -84,6 +84,7 @@ test('reduced motion skips the stamp bounce and still clears the ink', async ({ 
 
 test('legacy URLs retain permanent redirects', async ({ request }) => {
   for (const [from, to] of [
+    ['/blogs', '/thoughts'], ['/library/prototype', '/thoughts/library'],
     ['/blogs/japan', '/thoughts/japan'], ['/blog/beijing', '/thoughts/beijing'],
     ['/beijing', '/thoughts/beijing'], ['/library', '/thoughts/library'],
     ['/resume', '/resume.pdf'], ['/a2gs', 'https://matthewlee626.notion.site/a2gs'],

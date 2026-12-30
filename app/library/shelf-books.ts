@@ -1,12 +1,12 @@
-import allBooks from "./books.generated.json";
+import allBooks from "./books.json";
 import dimensions from "./dimensions";
 import editions from "./cover-editions.json";
-import type { ShelfBook } from "./prototype/shelf";
+import type { ShelfBook } from "./shelf/shelf";
 
 export function shuffledShelfBooks(): ShelfBook[] {
   const windows = editions as Record<string, { window?: ShelfBook["window"] }>;
   const books: ShelfBook[] = allBooks
-    .filter(book => book.cover && !("hidden" in book && book.hidden) && dimensions[book.slug])
+    .filter(book => book.cover && dimensions[book.slug])
     .map(book => ({ slug: book.slug, title: book.title, author: book.author, cover: book.cover!,
       width: book.width, height: book.height, physical: dimensions[book.slug], window: windows[book.slug]?.window }));
   for (let index = books.length - 1; index > 0; index--) {
