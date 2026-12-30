@@ -11,7 +11,7 @@ function burstSize(area: number) {
   const scale = (area - phone) / (laptop - phone);
   return Math.min(80, Math.round(19 + 11 * scale));
 }
-export function scatter(seal: HTMLButtonElement, marks: Impression[]) {
+export function scatter(seal: HTMLElement, marks: Impression[]) {
   const paper = seal.offsetParent!.getBoundingClientRect();
   const button = seal.getBoundingClientRect();
   const size = seal.offsetWidth;

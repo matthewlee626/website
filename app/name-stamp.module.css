@@ -27,8 +27,25 @@
   .seal:hover { rotate: -5deg; }
 }
 
+/* Use the native switch for hit testing and the seal for its visible state. */
+.seal input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  appearance: auto;
+}
+
+.seal:has(input:focus-visible) {
+  outline: var(--focus-width) solid hsl(var(--ring));
+  outline-offset: var(--focus-offset);
+}
+
 .seal img { pointer-events: none; }
-.seal[aria-pressed="true"] img { opacity: 0; }
+.seal[data-mode="active"] img { opacity: 0; }
 
 .seal::after,
 .impression:empty,
@@ -50,7 +67,7 @@
   transition: opacity var(--hold-duration) linear;
 }
 
-.seal[aria-pressed="true"]::after { opacity: 1; }
+.seal[data-mode="active"]::after { opacity: 1; }
 
 .paper {
   position: absolute;

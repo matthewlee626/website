@@ -124,6 +124,34 @@ test('a touch hold prints within the viewport and retries blocked haptics on rel
   await page.close();
 });
 
+test('touch devices with native switches use one seal control and preserve stamps on release', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  // Exercise the WebKit branch in Chromium CI. Only real hardware can verify the tick.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'vibrate', { value: undefined });
+    Object.defineProperty(HTMLInputElement.prototype, 'switch', { configurable: true, value: false });
+  });
+  await page.goto('/');
+  const seal = page.getByRole('switch', { name: 'Stamp mode' });
+  const prints = page.locator('header canvas');
+  await expect(seal).toHaveAttribute('switch', '');
+  await expect(page.getByRole('button', { name: 'Stamp mode' })).toHaveCount(0);
+  const box = await seal.boundingBox();
+  const cdp = await page.context().newCDPSession(page);
+  const touchPoints = [{ x: box.x + box.width / 2, y: box.y + box.height / 2 }];
+  for (const count of [19, 38]) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints });
+    await expect(prints).toHaveCount(count);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(seal).toBeChecked();
+    await expect(prints).toHaveCount(count);
+  }
+  await seal.tap();
+  await expect(seal).not.toBeChecked();
+  await expect(prints).toHaveCount(0);
+  await page.close();
+});
+
 test('tapping the seal again clears stamps on touch screens', async ({ browser, baseURL }) => {
   const page = await browser.newPage({ baseURL, hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
   await page.goto('/');

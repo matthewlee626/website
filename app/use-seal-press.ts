@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type HTMLAttributes, type CSSProperties } from "react";
 
 const HOLD_MS = 500;
 
@@ -10,7 +10,7 @@ type Press = {
   retryHaptic: boolean;
 };
 
-export function useSealPress(onTap: () => void, onHold: (button: HTMLButtonElement) => void) {
+export function useSealPress(onTap: () => void, onHold: (button: HTMLElement) => void) {
   const press = useRef<Press | null>(null);
   const suppressClick = useRef(false);
   const [holding, setHolding] = useState(false);
@@ -36,7 +36,7 @@ export function useSealPress(onTap: () => void, onHold: (button: HTMLButtonEleme
     };
   }, []);
 
-  function start(button: HTMLButtonElement, id: Press["id"], x = 0, y = 0) {
+  function start(button: HTMLElement, id: Press["id"], x = 0, y = 0) {
     suppressClick.current = false;
     setHolding(true);
     const timer = window.setTimeout(() => {
@@ -58,11 +58,17 @@ export function useSealPress(onTap: () => void, onHold: (button: HTMLButtonEleme
     setHolding(false);
   }
 
-  const handlers: ButtonHTMLAttributes<HTMLButtonElement> = {
+  function onToggle() {
+    if (!suppressClick.current) onTap();
+    suppressClick.current = false;
+  }
+
+  const handlers: HTMLAttributes<HTMLElement> = {
     style: { "--hold-duration": `${HOLD_MS}ms` } as CSSProperties,
     onPointerDown(event) {
       if (!event.isPrimary || event.button !== 0 || press.current) return;
-      event.currentTarget.setPointerCapture(event.pointerId);
+      // Keep the native switch as the touch target through release on iOS.
+      if (event.target instanceof Element) event.target.setPointerCapture(event.pointerId);
       start(event.currentTarget, event.pointerId, event.clientX, event.clientY);
     },
     onPointerMove(event) {
@@ -78,6 +84,7 @@ export function useSealPress(onTap: () => void, onHold: (button: HTMLButtonEleme
     onPointerCancel: cancel,
     onContextMenu: event => event.preventDefault(),
     onKeyDown(event) {
+      if (event.key === "Enter") suppressClick.current = false;
       if (event.key === " " && !event.repeat && !press.current) start(event.currentTarget, "space");
     },
     onKeyUp(event) {
@@ -86,9 +93,6 @@ export function useSealPress(onTap: () => void, onHold: (button: HTMLButtonEleme
       if (suppressClick.current) event.preventDefault();
     },
     onBlur: cancel,
-    onClick(event) {
-      if (!suppressClick.current || event.detail === 0) onTap();
-    },
   };
-  return { ...handlers, "data-holding": holding };
+  return { handlers: { ...handlers, "data-holding": holding }, onToggle };
 }
