@@ -1,6 +1,5 @@
 "use client";
-import { PostHeader } from "@/components/posts/post-header";
-import { posts } from "../posts";
+import type { ReactNode } from "react";
 
 import TravelReader from "@/components/travel/travel-reader";
 import TravelArticle from "@/components/travel/travel-article";
@@ -12,9 +11,8 @@ const aliases = japanMap.places.filter(place => place.precision !== "area").flat
 const articleSections = (sections as TravelSection[]).map(section => ({
   ...section, locationId: japanMap.places.find(place => place.name === section.title)?.id,
 }));
-export default function JapanReader() {
-  return <TravelReader config={japanMap}>{(select, activeId) => <>
-    <PostHeader title="japan travel notes" writtenOn={posts.find(post => post.slug === "japan")?.writtenOn} />
+export default function JapanReader({ header }: { header: ReactNode }) {
+  return <TravelReader header={header} config={japanMap}>{(select, activeId) =>
     <TravelArticle sections={articleSections} aliases={aliases} select={select} activeId={activeId} />
-  </>}</TravelReader>;
+  }</TravelReader>;
 }

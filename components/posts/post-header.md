@@ -1,8 +1,8 @@
 # PostHeader
 
-[Source](post-header.tsx) · [Styles](post-header.module.css) · [Japan example](../../app/thoughts/japan/japan-reader.tsx)
+[Source](post-header.tsx) · [Styles](post-header.module.css) · [Japan example](../../app/thoughts/japan/page.tsx)
 
-Place the title and publication date before the introduction, inside the reading column. Take both from the same [post entry](../../app/thoughts/posts.ts) when possible.
+Render this on the server before the introduction. It includes the home seal, archive link, title and publication date. Take both from the same [post entry](../../app/thoughts/posts.ts) when possible.
 
 ```tsx
 <PostHeader title={post.title} writtenOn={post.writtenOn} />

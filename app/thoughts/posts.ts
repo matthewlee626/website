@@ -35,3 +35,9 @@ export const posts: ThoughtPost[] = [
 ];
 
 export const visiblePosts = posts.filter(post => post.visible);
+
+export function getPost(slug: string) {
+  const post = posts.find(post => post.slug === slug);
+  if (!post) throw new Error(`Missing post metadata for ${slug}`);
+  return post;
+}

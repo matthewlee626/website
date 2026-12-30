@@ -1,6 +1,5 @@
 "use client";
-import { PostHeader } from "@/components/posts/post-header";
-import { posts } from "../posts";
+import type { ReactNode } from "react";
 
 import { RichText } from "@/components/travel/rich-text";
 import TravelReader from "@/components/travel/travel-reader";
@@ -26,9 +25,9 @@ const aliases = [...localPlaces.flatMap(place => place.aliases.map(alias => ({ a
 function inline(text: string, onSelect?: () => void, active = false, select?: (id: string) => void, activeId = "") {
   return <RichText text={text} aliases={aliases} transform={withChinese} onSelect={onSelect} active={active} select={select} activeId={activeId} />;
 }
-export default function BeijingReader() {
-  return <TravelReader config={beijingMap}>{(selectLocation, locationId) => <>
-      <PostHeader title="beijing travel notes" writtenOn={posts.find(post => post.slug === "beijing")?.writtenOn} /><p>{article.intro}</p>
+export default function BeijingReader({ header }: { header: ReactNode }) {
+  return <TravelReader header={header} config={beijingMap}>{(selectLocation, locationId) => <>
+      <p>{article.intro}</p>
       <section id="geography" data-map-area="ring-roads">
         <h2>geography</h2>
         <p>{article.geography.split(/(concentric rings|\b(?:2nd|3rd|4th|5th|6th)\b)/g).map((part, i) => {

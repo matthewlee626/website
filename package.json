@@ -18,29 +18,29 @@
     "@radix-ui/react-icons": "^1.3.2",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
-    "coordtransform": "^2.1.2",
-    "maplibre-gl": "^6.14.0",
-    "next": "16.4.6",
+    "coordtransform": "^2.2.1",
+    "maplibre-gl": "^6.23.1",
+    "next": "16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwind-merge": "^3.7.0"
+    "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
-    "@tailwindcss/postcss": "^4.3.3",
-    "@types/node": "^26.6.5",
-    "@types/react": "^19.3.0",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.1.2",
     "eslint": "10.17.0",
-    "eslint-config-next": "16.4.6",
-    "postcss": "^8.5.30",
-    "tailwindcss": "^4.3.3",
-    "tsx": "^4.23.15",
+    "eslint-config-next": "16.5.3",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
   "engines": {
     "node": "24.x"
   },
-  "packageManager": "pnpm@12.14.0"
+  "packageManager": "pnpm@12.31.0"
 }

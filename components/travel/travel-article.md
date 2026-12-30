@@ -2,7 +2,7 @@
 
 [Source](travel-article.tsx) · [Section and block types](types.ts) · [Japan example](../../app/thoughts/japan/japan-reader.tsx)
 
-Use when the notes fit a sequence of headings, paragraphs, images and lists. Place the article after [PostHeader](../posts/post-header.md) inside the reader callback.
+Use when the notes fit a sequence of headings, paragraphs, images and lists. Pass [PostHeader](../posts/post-header.md) separately through the reader’s header prop.
 
 ```tsx
 <TravelArticle sections={articleSections} aliases={aliases} select={select} activeId={activeId} />

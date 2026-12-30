@@ -2,15 +2,12 @@
 
 [Source](travel-reader.tsx) · [Layout](reader.module.css) · [Japan example](../../app/thoughts/japan/japan-reader.tsx)
 
-Use for a travel post where reading and pin selection should stay in sync. Compose it in a client component. It includes the main landmark, sticky map and article.
+Use for a travel post where reading and pin selection should stay in sync. Pass a server-rendered PostHeader to the client reader as `header`. It appears above the sticky map on small screens and above the notes on desktop.
 
 ```tsx
-<TravelReader config={japanMap}>
+<TravelReader config={japanMap} header={header}>
   {(select, activeId) => (
-    <>
-      <PostHeader title={post.title} writtenOn={post.writtenOn} />
-      <TravelArticle sections={sections} aliases={aliases} select={select} activeId={activeId} />
-    </>
+    <TravelArticle sections={sections} aliases={aliases} select={select} activeId={activeId} />
   )}
 </TravelReader>
 ```

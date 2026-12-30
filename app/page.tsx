@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { visiblePosts } from "@/app/thoughts/posts";
 import { PostDate } from "@/components/posts/post-date";
 import { NameStamp } from "./name-stamp";
-import { sealSrc } from "./seal-src";
+import { sealSrc } from "@/lib/seal-src";
 import { pageMetadata } from "./site-metadata";
 import Link from "next/link";
 import { GitHubLogoIcon, LinkedInLogoIcon, TwitterLogoIcon } from "@radix-ui/react-icons";

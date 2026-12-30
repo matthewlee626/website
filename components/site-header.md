@@ -2,7 +2,7 @@
 
 [Source](site-header.tsx) · [Styles](site-header.module.css) · [Root layout](../app/layout.tsx)
 
-Mount once above the route content in the root layout. The seal on the thoughts index links home. Only the homepage seal activates stamp mode. Individual posts still use breadcrumbs.
+Mount once above the route content in the root layout. The seal on the thoughts index links home. Only the homepage seal activates stamp mode. Post headers link to Home and Thoughts. The library and standalone map keep their breadcrumbs.
 
 ```tsx
 <body>
