@@ -249,9 +249,6 @@ export default function Shelf({ books, initial = Math.min(6, books.length - 1) }
         <div className={styles.caption} aria-live="polite" aria-atomic="true">
           <p className={styles.title}>{book.title.toLowerCase()}</p>
           <p className={styles.author}>{book.author}</p>
-          <a className={styles.request} href="https://x.com/matthewlee626/status/2100088530034917415">
-            request
-          </a>
         </div>
         <button className={styles.next} type="button" onClick={() => select(current + 1)} aria-label="Next book">→</button>
       </footer>

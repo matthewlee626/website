@@ -110,7 +110,7 @@ test('bookshelf buttons and page-wide arrow keys select the neighboring book', a
   await expect(selected).toHaveAttribute('aria-label', next);
   await page.keyboard.press('ArrowLeft');
   await expect(selected).toHaveAttribute('aria-label', first);
-  await expect(page.getByRole('link', { name: 'request', exact: true })).toHaveAttribute('href', /^https:\/\/x.com\//);
+  await expect(page.getByRole('link', { name: 'request', exact: true })).toHaveCount(0);
 });
 
 test('touch swipe advances one book and a reverse swipe restores it', async ({ browser, baseURL }) => {
