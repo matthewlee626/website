@@ -247,7 +247,7 @@ test('library search carries results across views and opens the selected book', 
   await expect(search).toHaveValue('');
   await search.fill('soren iverson');
   await expect(page.getByRole('row')).toHaveCount(2);
-  await page.getByRole('button', { name: 'covers', exact: true }).click();
+  await page.getByRole('button', { name: 'grid', exact: true }).click();
   await page.getByRole('button', { name: /Can You Imagine/ }).click();
   await expect(page.getByRole('button', { pressed: true })).toHaveAccessibleName('Can You Imagine?, by Soren Iverson');
 });

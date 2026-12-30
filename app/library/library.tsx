@@ -8,7 +8,7 @@ import { PageHeading } from "@/components/ui/page-heading";
 import Shelf, { imageStyle, type ShelfBook } from "./shelf/shelf";
 import styles from "./library.module.css";
 
-const views = ["shelf", "table", "covers"] as const;
+const views = ["shelf", "list", "grid"] as const;
 type View = typeof views[number];
 type Field = "title" | "author";
 
@@ -85,7 +85,7 @@ export default function Library({ books, initial = 6 }: { books: ShelfBook[]; in
         <MagnifyingGlassIcon width={18} height={18} />
         <input ref={input} aria-keyshortcuts="/" aria-label="Search by title or author" placeholder="search by title or author" value={query}
           onChange={event => {
-            if (view === "shelf" && event.target.value) setView("table");
+            if (view === "shelf" && event.target.value) setView("list");
             setQuery(event.target.value);
             window.scrollTo(0, 0);
           }}
@@ -102,7 +102,7 @@ export default function Library({ books, initial = 6 }: { books: ShelfBook[]; in
     {view !== "shelf" && <div className={styles.catalog}>
       {!results.length ? <div className={styles.empty}>
         <p>no books found</p><button onClick={() => { setQuery(""); input.current?.focus(); }}>clear search</button>
-      </div> : view === "table" ? <table className={styles.table}>
+      </div> : view === "list" ? <table className={styles.table}>
         <thead><tr>
           <th aria-label="Cover" />
           {(["title", "author"] as const).map(field => <th key={field} scope="col" aria-sort={sort.field !== field ? "none" : sort.reverse ? "descending" : "ascending"}>
