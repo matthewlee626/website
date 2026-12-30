@@ -1,7 +1,7 @@
 .page {
   --book-scale: 1;
   position: relative;
-  height: calc(100svh - 154px);
+  height: calc(100svh - var(--library-top));
   min-height: 510px;
   overflow: hidden;
   background: var(--color-canvas);
@@ -104,7 +104,6 @@
 
 @media (max-width: 700px) {
   .page { --book-scale: .75; min-height: 520px; }
-  .page { height: calc(100svh - 194px); }
   .stage { inset: 28px 0 180px; }
   .footer { bottom: 24px; }
 }
