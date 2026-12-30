@@ -1,18 +1,58 @@
-.reader { display:grid;grid-template-columns:52% 48%;align-items:start;background:var(--color-canvas);color:var(--color-text);min-height:calc(100dvh - 64px);font-family:var(--font-body);text-transform:lowercase; }
-.mapPane { position:sticky;top:64px;height:calc(100dvh - 64px);min-width:0; }
-.notes { padding:32px clamp(26px,4vw,64px) 80px;min-width:0;font-family:var(--font-body);font-size:var(--text-body);line-height:var(--leading-body); }
-.notes nav { display:flex;gap:12px;font-size:14px;margin-bottom:48px; }
-.notes a { color:var(--color-link);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere; }
-.notes h2 { font-size:var(--text-heading);font-weight:400;line-height:var(--leading-heading);margin:48px 0 24px; }
-.notes h3 { font-size:var(--text-heading);font-weight:400;line-height:var(--leading-heading);margin:0; }
-.notes p { margin:0 0 24px; }
-.notes ul { list-style:disc;padding-left:22px;margin:0 0 18px; }
-.notes section { scroll-margin-top:92px; }
-.sectionHeading { display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin:48px 0 24px; }
-.sectionHeading h2 { margin:0; }
-.notes footer { border-top:1px solid #ffffff44;padding-top:24px;margin-top:48px;font-size:14px; }
+.reader {
+  --gutter: clamp(24px, 4vw, 64px);
+  display: grid;
+  grid-template-columns: 52% minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  text-transform: lowercase;
+}
+
+.intro, .notes {
+  width: 100%;
+  max-width: calc(34rem + 2 * var(--gutter));
+  justify-self: center;
+  padding-inline: var(--gutter);
+}
+
+.intro { grid-column: 2; padding-top: clamp(32px, 6svh, 72px); }
+.mapPane {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  min-width: 0;
+}
+
+.notes {
+  padding-block: 24px 80px;
+  min-width: 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.notes a { color:var(--color-link);text-decoration:underline;text-decoration-color:#ffffff73;text-underline-offset:3px;overflow-wrap:anywhere; }
+.notes a:hover { text-decoration-color: currentColor; }
+.notes h2, .notes h3, .notes h4 { font-weight:800;line-height:1.3;letter-spacing:-.02em; }
+.notes h2 { font-size:1.375rem;margin:40px 0 16px; }
+.notes h3 { font-size:1.25rem; }
+.notes p { margin:0 0 16px; }
+.notes ul { list-style:disc;padding-left:22px;margin:0 0 16px; }
+.notes section { scroll-margin-top:32px; }
+.sectionHeading { display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin:40px 0 16px; }
+.sectionHeading :is(h2,h4) { margin:0; }
+.notes section:first-child .sectionHeading { margin-top:0; }
 .notes :focus-visible { outline:2px solid var(--color-text);outline-offset:4px; }
-@media(max-width:760px) { .reader { grid-template-columns:1fr; }.mapPane { height:42dvh;z-index:3; }.notes { padding:28px 24px 64px; }.notes nav { margin-bottom:30px; }.notes section { scroll-margin-top:calc(45dvh + 64px); } }
+
+@media (max-width:760px) {
+  .reader { display:block; --gutter:24px; }
+  .intro, .notes { margin-inline:auto; }
+  .intro { padding-block:32px 12px; }
+  .mapPane { height:42dvh;z-index:3;background:var(--color-canvas); }
+  .notes { padding-block:12px 64px; font-size:1rem; }
+  .notes section { scroll-margin-top:calc(42dvh + 24px); }
+}
 
 .bulletHeading { display:inline;text-align:left;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:#ffffff55;text-underline-offset:4px; }
 .inlineMapLink { display:block;color:var(--color-link);text-decoration:underline;font-size:13px;cursor:pointer;margin-top:8px; }
@@ -36,7 +76,7 @@
 /* Form-control resets override inherited text-transform. */
 .reader button { text-transform:lowercase; }
 
-.notes h4 { font-size:1rem;font-weight:400;margin:28px 0 18px; }
+.notes h4 { font-size:1.0625rem;margin:28px 0 16px; }
 .notes figure { margin:24px 0; }
 .notes figure img { display:block;width:100%;height:auto;border:3px solid white;border-radius:8px; }
 .notes li > ul { margin-top:18px; }
@@ -44,6 +84,6 @@
 .notes li + li { margin-top:18px; }
 
 /* Keep selected note text below the sticky mobile map when scrolling to a pin. */
-@media(max-width:760px) { .notes [data-map-location], .notes [data-inline-location], .notes [data-route], .notes .bulletHeading { scroll-margin-top:calc(42dvh + 64px); } }
+@media(max-width:760px) { .notes [data-map-location], .notes [data-inline-location], .notes [data-route], .notes .bulletHeading { scroll-margin-top:calc(42dvh + 24px); } }
 
 .inlineMapIcon { display:inline;padding:0 4px;margin-left:4px;color:var(--color-link);font:inherit;cursor:pointer; }

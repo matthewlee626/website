@@ -4,10 +4,16 @@ import { PageLayout } from "@/components/page-layout";
 import TravelMap from "./travel-map";
 import type { AtlasConfig } from "./types";
 import styles from "./reader.module.css";
-export default function TravelReader({ config, children }: { config: AtlasConfig; children: (selectLocation: (id: string) => void, locationId: string) => ReactNode }) {
+type ReaderProps = {
+  config: AtlasConfig;
+  header: ReactNode;
+  children: (selectLocation: (id: string) => void, locationId: string) => ReactNode;
+};
+
+export default function TravelReader({ config, header, children }: ReaderProps) {
   const [area, setArea] = useState("");
   const [locationId, setLocationId] = useState("");
-  const notes = useRef<HTMLElement>(null);
+  const notes = useRef<HTMLDivElement>(null);
   const pauseUntil = useRef(0);
   const readingArea = useRef("");
   function selectLocation(id: string) {
@@ -65,13 +71,14 @@ export default function TravelReader({ config, children }: { config: AtlasConfig
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, [config.routeGroup]);
   return <PageLayout>
-    <div className={styles.reader}>
+    <article className={styles.reader}>
+      <div className={styles.intro}>{header}</div>
       <div className={styles.mapPane}><TravelMap config={config} embedded area={area} locationId={locationId} onPlaceSelect={selectFromMap} /></div>
-      <article ref={notes} className={styles.notes}>
+      <div ref={notes} className={styles.notes}>
         {/* The render prop passes selectLocation to click handlers; it does not call it during render. */}
         {/* eslint-disable-next-line react-hooks/refs */}
         {children(selectLocation, locationId)}
-      </article>
-    </div>
+      </div>
+    </article>
   </PageLayout>;
 }

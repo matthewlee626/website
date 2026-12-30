@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { posts } from "./thoughts/posts";
+import { getPost } from "./thoughts/posts";
 
 const siteName = "Matthew Lee";
 const image = {
@@ -33,7 +33,6 @@ export function pageMetadata(path: string, title: string, description: string): 
 }
 
 export function postMetadata(slug: string): Metadata {
-  const post = posts.find(post => post.slug === slug);
-  if (!post) throw new Error(`Missing post metadata for ${slug}`);
+  const post = getPost(slug);
   return pageMetadata(`/thoughts/${slug}`, `${post.title} · ${siteName}`, post.description);
 }

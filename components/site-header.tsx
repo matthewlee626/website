@@ -9,10 +9,10 @@ const labels: Record<string, string> = {
   "/thoughts/japan": "japan", "/thoughts/beijing/map": "map", "/library": "library",
 };
 
-/** The homepage and thoughts index have their own navigation. */
+/** Home, Thoughts and individual posts have their own navigation. */
 export function SiteHeader() {
   const pathname = usePathname();
-  if (!pathname || pathname === "/" || pathname === "/thoughts") return null;
+  if (!pathname || pathname === "/" || /^\/thoughts(?:\/[^/]+)?$/.test(pathname)) return null;
   const segments = pathname.split("/").filter(Boolean);
   const crumbs = [
     { href: "/", label: "home" },

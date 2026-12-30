@@ -61,6 +61,16 @@ for (const width of [390, 1280]) {
   });
 }
 
+async function checkPostHeader(page) {
+  const nav = page.getByRole('navigation', { name: 'Post navigation' });
+  const home = nav.getByRole('link', { name: 'home', exact: true });
+  await expect(home).toHaveAttribute('href', '/');
+  await expect(home.locator('img')).toHaveAttribute('src', /^data:image\/svg\+xml/);
+  await expect(nav.getByRole('link', { name: 'all thoughts' })).toHaveAttribute('href', '/thoughts');
+  await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveCount(0);
+  await expect(page.getByLabel('Stamp mode')).toHaveCount(0);
+}
+
 for (const [slug, title, date] of [
   ['rambler-launch', 'research is the journey', '2026-08-30'],
   ['figma', 'I joined Figma!', '2025-09-15'],
@@ -70,9 +80,12 @@ for (const [slug, title, date] of [
     const row = page.getByRole('link', { name: title, exact: true });
     await row.locator('time').click();
     await expect(page).toHaveURL(`/thoughts/${slug}`);
+    await checkPostHeader(page);
     await expect(page.locator('article h1')).toHaveText(title);
     await expect(page.locator('article time')).toHaveAttribute('datetime', date);
     await expect(page.locator('article p').first()).toBeVisible();
+    await page.getByRole('link', { name: 'all thoughts' }).click();
+    await expect(page).toHaveURL('/thoughts');
   });
 }
 
@@ -226,6 +239,7 @@ for (const city of ['beijing', 'japan']) {
     await page.route('https://maps.example.test/**', route => route.fulfill({ body: Buffer.alloc(0), contentType: 'application/x-protobuf' }));
     const worker = page.waitForResponse(response => response.url().endsWith('/maplibre/maplibre-gl-worker.mjs'));
     await page.goto(`/thoughts/${city}`);
+    await checkPostHeader(page);
     expect((await worker).status()).toBe(200);
     await expect(page.getByRole('button', { name: 'Zoom in', exact: true })).toBeVisible();
     const place = page.locator('article button[data-inline-location], article button[data-map-location]').first();
@@ -266,11 +280,11 @@ test('Beijing keeps pins and roads together and links stations in both direction
   const caoqiao = map.getByRole('button', { name: /Travel note: Caoqiao/ });
   await expect(dongzhimen).toBeInViewport();
   await expect(caoqiao).toBeInViewport();
-  await page.locator('article').getByRole('button', { name: 'Dongzhimen (东直门)' }).click();
+  await page.getByRole('button', { name: 'Dongzhimen (东直门)', exact: true }).click();
   await expect(dongzhimen).toHaveAttribute('aria-pressed', 'true');
   await expect(roads).toHaveCount(5);
   await caoqiao.click();
-  await expect(page.locator('article').getByRole('button', { name: 'Caoqiao (草桥)' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Caoqiao (草桥)', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(dongzhimen).toBeInViewport();
   await expect(caoqiao).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('button', { name: 'Show 4th Ring Road' }).click();
