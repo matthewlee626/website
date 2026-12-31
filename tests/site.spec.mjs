@@ -377,6 +377,13 @@ test('the old Beijing map opens the post and its field notes select the matching
   await expect(page.getByRole('button', { name: /Travel note: Forbidden Palace/ })).toHaveAttribute('aria-pressed', 'true');
   const entry = page.locator('[data-map-location="1"] button').first();
   await expect(entry).toBeInViewport();
+  // The note enters the viewport before its smooth jump to the reading pane ends.
+  // Wait for that jump before testing a separate manual scroll.
+  await expect.poll(() => entry.evaluate(button => {
+    const rect = button.getBoundingClientRect();
+    const margin = parseFloat(getComputedStyle(button).scrollMarginTop);
+    return Math.abs(rect.top + rect.height / 2 - (innerHeight + margin) / 2);
+  })).toBeLessThan(2);
   await expect(entry).toHaveAttribute('aria-pressed', 'true');
   await page.mouse.move(200, 660);
   await page.mouse.wheel(0, 80);
