@@ -1,14 +1,12 @@
 # SiteHeader
 
-[Source](site-header.tsx) · [Styles](site-header.module.css) · [Root layout](../app/layout.tsx)
+[Source](site-header.tsx) · [Thoughts](../app/thoughts/page.tsx) · [Library](../app/library/page.tsx)
 
-Mount once above the route content in the root layout. The seal on the thoughts index links home. Only the homepage seal activates stamp mode. Post headers link to Home and Thoughts. The library and standalone map keep their breadcrumbs.
+Render the shared navigation on the server above the page heading. The seal and home arrow both lead to the homepage. Use the post variant inside [PostHeader](posts/post-header.md) to send the arrow to the archive.
 
 ```tsx
-<body>
-  <SiteHeader />
-  {children}
-</body>
+<SiteHeader />
+<SiteHeader post />
 ```
 
-For a new nested route, check that each parent breadcrumb leads somewhere useful. Add a label in the source when the URL segment would make a poor reading label. Test a narrow viewport and tab to the last link.
+The parent controls width and spacing. Only the homepage seal activates stamp mode.

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HomeSeal } from "@/components/home-seal";
+import { SiteHeader } from "@/components/site-header";
 import { PageLayout } from "@/components/page-layout";
 import { PostDate } from "@/components/posts/post-date";
 import { PageHeading } from "@/components/ui/page-heading";
@@ -19,8 +19,8 @@ export default function ThoughtsPage() {
     <PageLayout>
       <div className="index-page flex min-h-svh flex-col items-center px-6 pb-16 lowercase sm:px-10 sm:pb-24">
         <div className="w-full max-w-[34rem]">
-          <header className="flex flex-col items-start gap-6 sm:gap-8">
-            <HomeSeal />
+          <header className="flex flex-col gap-6 sm:gap-8">
+            <SiteHeader />
             <PageHeading variant="archive">Thoughts</PageHeading>
           </header>
           {Array.from(years, ([year, posts]) => (

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { useCallback, useState, useEffect, useRef, type ReactNode } from "react";
 import { PageLayout } from "@/components/page-layout";
 import TravelMap from "./travel-map";
 import type { AtlasConfig } from "./types";
@@ -14,11 +14,25 @@ export default function TravelReader({ config, header, children }: ReaderProps) 
   const [area, setArea] = useState("");
   const [locationId, setLocationId] = useState("");
   const notes = useRef<HTMLDivElement>(null);
-  const pauseUntil = useRef(0);
-  const readingArea = useRef("");
+  const jumpTimer = useRef(0);
+  const lastY = useRef(0);
+  const jumpStartY = useRef(0);
+  // A manual selection temporarily takes the place of the current reading area.
+  const readingArea = useRef<string | null>("");
+  const finishJump = useCallback(() => {
+    window.clearTimeout(jumpTimer.current);
+    jumpTimer.current = 0;
+  }, []);
+  const trackJump = useCallback(() => {
+    // A jump to an already centered note may never emit scrollend.
+    window.clearTimeout(jumpTimer.current);
+    jumpTimer.current = window.setTimeout(finishJump, 250);
+  }, [finishJump]);
+
   function selectLocation(id: string) {
-    // A scroll frame from bringing the clicked name into view can still be pending.
-    pauseUntil.current = Date.now() + 250;
+    finishJump();
+    lastY.current = window.scrollY;
+    readingArea.current = null;
     setArea("");
     setLocationId(id);
   }
@@ -30,13 +44,14 @@ export default function TravelReader({ config, header, children }: ReaderProps) 
     if (!entry) return;
     // Center the name even when the rest of its note is taller than the mobile reading pane.
     const target = entry.querySelector(":scope > button") ?? entry;
+    jumpStartY.current = window.scrollY;
+    trackJump();
     target.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       block: "center",
     });
   }
   useEffect(() => {
-    let frame = 0;
     const followReading = () => {
       if (!notes.current) return;
       const anchor = window.innerWidth <= 760 ? window.innerHeight * .42 + 100 : window.innerHeight * .32;
@@ -50,30 +65,49 @@ export default function TravelReader({ config, header, children }: ReaderProps) 
       if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
         current = targets.at(-1);
       }
-      if (!current && readingArea.current !== config.routeGroup?.id) return;
+      if (!current && readingArea.current === "") return;
       const nextArea = current?.dataset.mapArea ?? "all";
-      // Track the section reached by a pin jump without letting the scroll undo the selection.
-      if (Date.now() < pauseUntil.current) {
-        pauseUntil.current = Date.now() + 150;
-        readingArea.current = nextArea;
-        return;
-      }
       if (readingArea.current !== nextArea) {
         readingArea.current = nextArea;
         setLocationId("");
         setArea(nextArea);
       }
     };
-    const onScroll = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(followReading); };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const onScroll = () => {
+      if (lastY.current === window.scrollY) return;
+      lastY.current = window.scrollY;
+      // Keep a pin selected during its own jump, even across several sections.
+      if (jumpTimer.current) return trackJump();
+      if (config.showPlacePicker && document.querySelector("#place-picker:popover-open")) return;
+      followReading();
+    };
+    const onResize = () => {
+      if (readingArea.current) followReading();
+    };
+    const interrupt = (event: KeyboardEvent) => {
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) finishJump();
+    };
+    const controller = new AbortController();
+    const options = { passive: true, signal: controller.signal };
+    window.addEventListener("scroll", onScroll, options);
+    window.addEventListener("resize", onResize, options);
+    window.addEventListener("scrollend", () => {
+      // Focusing a pin can finish an earlier scroll before the jump's first frame.
+      if (window.scrollY !== jumpStartY.current) finishJump();
+    }, options);
+    window.addEventListener("wheel", finishJump, options);
+    window.addEventListener("touchmove", finishJump, options);
+    window.addEventListener("keydown", interrupt, options);
     followReading();
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
-  }, [config.routeGroup]);
+    return () => {
+      controller.abort();
+      finishJump();
+    };
+  }, [config.showPlacePicker, finishJump, trackJump]);
   return <PageLayout>
     <article className={styles.reader}>
       <div className={styles.intro}>{header}</div>
-      <div className={styles.mapPane}><TravelMap config={config} embedded area={area} locationId={locationId} onPlaceSelect={selectFromMap} /></div>
+      <div className={styles.mapPane}><TravelMap config={config} area={area} locationId={locationId} onPlaceSelect={selectFromMap} /></div>
       <div ref={notes} className={styles.notes}>
         {/* The render prop passes selectLocation to click handlers; it does not call it during render. */}
         {/* eslint-disable-next-line react-hooks/refs */}

@@ -11,8 +11,7 @@ const shortNames: Record<string, string> = {
   "65": "Bistro Na", "75": "Simatai", "76": "Capital Airport", "77": "Daxing Airport",
 };
 export const beijingMap: AtlasConfig = {
-  title: "Beijing", localTitle: "北京", language: "zh", seal: "京",
-  sourceUrl: "https://app.notion.com/p/3c839765c7b980ffbe59e65308a800d1",
+  title: "Beijing", language: "zh", showPlacePicker: true,
   center: [116.397, 39.94], zoom: 11.8, minZoom: 7,
   bounds: [[115.4, 39.3], [117.8, 41.2]], overviewExcludedAreas: ["Beyond the city", "Places I’d like to visit next", "Airports"],
   areaGroups: { Haidian: ["Haidian", "Northern Chaoyang"] },

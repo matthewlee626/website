@@ -6,7 +6,7 @@ export function isMapRoute(group: RouteGroup | undefined, id: string) {
   return group && (id === group.id || group.routes.some(route => route.id === id));
 }
 
-export function showMapRoutes(map: Map, group: RouteGroup, activeId: string, embedded: boolean, select: (id: string) => void) {
+export function showMapRoutes(map: Map, group: RouteGroup, activeId: string, select: (id: string) => void) {
   const all = !activeId || activeId === group.id;
   const target = (id: string) => id === activeId ? group.id : id;
   const bounds = new LngLatBounds();
@@ -49,8 +49,7 @@ export function showMapRoutes(map: Map, group: RouteGroup, activeId: string, emb
     });
     return new Marker({ element: button }).setLngLat(route.labelPoint as [number, number]).addTo(map);
   });
-  const padding = embedded ? { top: 32, bottom: 72, left: 42, right: 65 }
-    : { top: 115, bottom: 150, left: 42, right: 65 };
+  const padding = { top: 32, bottom: 72, left: 42, right: 65 };
   if (activeId) map.fitBounds(bounds, { padding, duration: 650 });
   return () => {
     labels.forEach(label => label.remove());

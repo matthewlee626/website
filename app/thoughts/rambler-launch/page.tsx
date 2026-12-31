@@ -34,7 +34,7 @@ export default function RamblerLaunchPage() {
         embedded in the dictation tool for the default keyboard on millions of Android devices!
       </p>
       <p>
-        At a time when the research cycle seems to be getting shorter and shorter, this was a sweet
+        At a time when the research cycle seems to be getting shorter and shorter, this is a sweet
         reminder that academic research sometimes takes a rather circuitous route to production.
         Makes it all the more rewarding when it gets there. Fun!
       </p>

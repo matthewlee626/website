@@ -17,7 +17,7 @@ In JSX, use `text-link`, `text-muted-foreground` and `bg-background` for the cor
 
 ## Compose the page
 
-1. Use one main landmark and one visible page title. The library and standalone map use [SiteHeader](components/site-header.md) breadcrumbs. Post pages use [PostHeader](components/posts/post-header.md). [PageLayout](components/page-layout.md) supplies the main landmark for subpages.
+1. Use one main landmark and one visible page title. The library and thoughts index use [SiteHeader](components/site-header.md) for the seal and home arrow. Post pages use [PostHeader](components/posts/post-header.md). [PageLayout](components/page-layout.md) supplies the main landmark for subpages.
 2. Keep the site's lowercase presentation in CSS. Preserve proper names, acronyms and meaningful accessible labels in the source.
 3. Use links for navigation and buttons for actions. Give icon-only controls an accessible name. Keep focus visible and provide a keyboard path for gestures. Check reduced motion when adding animation.
 4. Put spacing on a parent and choose a component variant for appearance. Avoid styling another component's descendants or passing styling props through spreads.
@@ -37,7 +37,7 @@ In JSX, use `text-link`, `text-muted-foreground` and `bg-background` for the cor
 
 | Goal | Guide |
 | --- | --- |
-| Frame a subpage or update its breadcrumbs | [PageLayout](components/page-layout.md) · [SiteHeader](components/site-header.md) |
+| Frame a subpage or update its navigation | [PageLayout](components/page-layout.md) · [SiteHeader](components/site-header.md) |
 | Title a page or link from prose | [PageHeading](components/ui/page-heading.md) · [TextLink](components/text-link.md) |
 | Link back to the homepage | [HomeSeal](components/home-seal.md) |
 | Introduce a post or format its date | [PostHeader](components/posts/post-header.md) · [PostDate](components/posts/post-date.md) |

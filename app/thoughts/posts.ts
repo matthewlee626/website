@@ -14,7 +14,7 @@ export const posts: ThoughtPost[] = [
   {
     visible: true,
     slug: "beijing",
-    writtenOn: "2026-08-29",
+    writtenOn: "2026-06-17",
     title: "Beijing travel notes",
     description: "Explore Beijing’s history, food, and neighborhoods with my travel notes and an interactive map.",
   },
