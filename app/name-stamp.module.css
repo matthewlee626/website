@@ -111,10 +111,12 @@
   /* Separate animation targets let an immediate second tap restart the wiggle. */
   .seal[data-mode="active"]::after { animation: rebound var(--rebound-duration) ease-out; }
   .impression { animation: press 240ms ease-out; }
+  .burst .impression { --initial-opacity: 0; animation-fill-mode: backwards; }
+  .burstSeal { animation: rebound 320ms ease-out; }
 }
 
 @keyframes press {
-  from { scale: 1.32; opacity: .45; }
+  from { scale: 1.32; opacity: var(--initial-opacity, .45); }
   35% { scale: .9; opacity: 1; }
   65% { scale: 1.045; }
   to { scale: 1; }

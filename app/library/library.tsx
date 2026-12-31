@@ -3,7 +3,6 @@
 import { Activity, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon, Cross2Icon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
-import { PageLayout } from "@/components/page-layout";
 import { PageHeading } from "@/components/ui/page-heading";
 import Shelf, { imageStyle, type ShelfBook } from "./shelf/shelf";
 import styles from "./library.module.css";
@@ -69,11 +68,11 @@ export default function Library({ books, initial = 6 }: { books: ShelfBook[]; in
     shelfButton.current?.focus({ preventScroll: true });
   }
 
-  return <PageLayout>
-    <div className={styles.library}>
+  return (
+    <>
       <header className={styles.toolbar}>
         <div className={styles.heading}>
-          <PageHeading variant="title">library</PageHeading>
+          <PageHeading variant="archive">library</PageHeading>
           <span aria-live="polite">{terms.length > 0 && `${results.length} of ${books.length} books`}</span>
         </div>
         <div className={styles.views} role="group" aria-label="Library view">
@@ -94,7 +93,7 @@ export default function Library({ books, initial = 6 }: { books: ShelfBook[]; in
               if (event.key === "Escape") clearSearch();
               if (event.key === "Enter" && query.trim() && results.length) openBook(results[0]);
             }} />
-          <button aria-label="Clear search" onClick={clearSearch}><Cross2Icon /></button>
+          {query && <button aria-label="Clear search" onClick={clearSearch}><Cross2Icon /></button>}
         </div>
       </header>
       <Activity mode={view === "shelf" ? "visible" : "hidden"}>
@@ -125,6 +124,6 @@ export default function Library({ books, initial = 6 }: { books: ShelfBook[]; in
           </button>)}
         </div>}
       </div>}
-    </div>
-  </PageLayout>;
+    </>
+  );
 }

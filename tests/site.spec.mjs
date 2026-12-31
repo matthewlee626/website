@@ -47,6 +47,7 @@ for (const width of [390, 1280]) {
       }
     }
     await expect(page.locator('a[href="/library"]')).toHaveCount(0);
+    await checkHomeNavigation(page);
     const home = page.getByRole('link', { name: 'home', exact: true });
     await expect(home).toHaveText('');
     await expect(home.locator('img')).toHaveAttribute('src', /^data:image\/svg\+xml/);
@@ -61,12 +62,45 @@ for (const width of [390, 1280]) {
   });
 }
 
+async function checkHomeNavigation(page) {
+  const nav = page.getByRole('navigation', { name: 'Site navigation' });
+  const seal = nav.getByRole('link', { name: 'home', exact: true });
+  const arrow = nav.getByRole('link', { name: 'back to home' });
+  await expect(seal).toHaveAttribute('href', '/');
+  await expect(seal.locator('img')).toHaveAttribute('src', /^data:image\/svg\+xml/);
+  await expect(arrow).toHaveAttribute('href', '/');
+  await expect(arrow.locator('img')).toHaveAttribute('src', '/arrow-up-right.svg');
+  await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveCount(0);
+  await expect(page.getByLabel('Stamp mode')).toHaveCount(0);
+  const [a, b] = await Promise.all([seal.boundingBox(), arrow.boundingBox()]);
+  expect(a.y + a.height / 2).toBeCloseTo(b.y + b.height / 2, 0);
+}
+
+test('the library keeps the home seal and arrow above the bookshelf', async ({ page }) => {
+  await page.goto('/library');
+  for (const width of [390, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    await checkHomeNavigation(page);
+    await expect(page.getByRole('heading', { name: 'library', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { pressed: true })).toBeInViewport();
+    const gap = await page.evaluate(() => {
+      const search = document.querySelector('input[aria-keyshortcuts="/"]').parentElement.getBoundingClientRect();
+      const covers = Array.from(document.querySelectorAll('[data-book-index]'), book => book.getBoundingClientRect());
+      const visible = covers.filter(rect => rect.right > 0 && rect.left < innerWidth);
+      return Math.min(...visible.map(rect => rect.top)) - search.bottom;
+    });
+    expect(gap).toBeGreaterThanOrEqual(width === 390 ? 32 : 48);
+  }
+  await page.getByRole('link', { name: 'back to home' }).click();
+  await expect(page).toHaveURL('/');
+});
+
 async function checkPostHeader(page) {
   const nav = page.getByRole('navigation', { name: 'Post navigation' });
   const home = nav.getByRole('link', { name: 'home', exact: true });
   await expect(home).toHaveAttribute('href', '/');
   await expect(home.locator('img')).toHaveAttribute('src', /^data:image\/svg\+xml/);
-  await expect(nav.getByRole('link', { name: 'all thoughts' })).toHaveAttribute('href', '/thoughts');
+  await expect(nav.getByRole('link', { name: 'thoughts', exact: true })).toHaveAttribute('href', '/thoughts');
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveCount(0);
   await expect(page.getByLabel('Stamp mode')).toHaveCount(0);
 }
@@ -84,10 +118,42 @@ for (const [slug, title, date] of [
     await expect(page.locator('article h1')).toHaveText(title);
     await expect(page.locator('article time')).toHaveAttribute('datetime', date);
     await expect(page.locator('article p').first()).toBeVisible();
-    await page.getByRole('link', { name: 'all thoughts' }).click();
+    await page.getByRole('link', { name: 'thoughts', exact: true }).click();
     await expect(page).toHaveURL('/thoughts');
   });
 }
+
+test.describe('missing pages on touch screens', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  test('a single tap scatters ink, repeated taps add prints and home stays usable', async ({ page }) => {
+    const response = await page.goto('/thoughts/missing-page', { waitUntil: 'networkidle' });
+    expect(response.status()).toBe(404);
+    await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { name: '404' })).toBeVisible();
+    const stamps = page.getByRole('button', { name: 'Scatter stamps' });
+    const prints = stamps.locator('canvas');
+    await expect(prints).toHaveCount(0);
+    await page.touchscreen.tap(195, 375);
+    await expect(prints).toHaveCount(19);
+    await expect(stamps.locator('span').first()).toHaveCSS('animation-duration', '0.24s');
+    await page.touchscreen.tap(45, 65);
+    await expect(prints).toHaveCount(38);
+    await page.getByRole('link', { name: 'home' }).tap();
+    await expect(page).toHaveURL('/');
+  });
+});
+
+test('the 404 supports keyboard stamping, reduced motion and Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/404', { waitUntil: 'networkidle' });
+  const stamps = page.getByRole('button', { name: 'Scatter stamps' });
+  await stamps.press('Enter');
+  await expect(stamps.locator('canvas')).toHaveCount(30);
+  await expect(stamps.locator('span').first()).toHaveCSS('animation-name', 'none');
+  await page.keyboard.press('Escape');
+  await expect(stamps.locator('canvas')).toHaveCount(0);
+});
 
 test('the seal stamps across the page until Escape restores navigation', async ({ page }) => {
   await page.goto('/');
@@ -175,6 +241,7 @@ test('reduced motion skips the stamp bounce and still clears the ink', async ({ 
 
 test('legacy URLs retain permanent redirects', async ({ request }) => {
   for (const [from, to] of [
+    ['/thoughts/beijing/map', '/thoughts/beijing'],
     ['/blogs', '/thoughts'], ['/library/prototype', '/library'],
     ['/blogs/japan', '/thoughts/japan'], ['/blog/beijing', '/thoughts/beijing'],
     ['/beijing', '/thoughts/beijing'], ['/thoughts/library', '/library'],
@@ -265,6 +332,64 @@ for (const city of ['beijing', 'japan']) {
     await expect(page.locator('[data-theme="atlas"]').getByRole('alert')).toHaveCount(0);
   });
 }
+
+for (const [city, section, area, next] of [
+  ['beijing', 'chaoyang', 'Chaoyang', 'haidian'],
+  ['japan', 'ginza', 'Ginza', 'shibuya'],
+]) {
+  test(`${city} resumes following the text on the first scroll within a section`, async ({ page }) => {
+    await page.route('https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json', route => route.fulfill({
+      json: { version: 8, sources: {}, layers: [{ id: 'background', type: 'background' }] },
+    }));
+    await page.goto(`/thoughts/${city}#${section}`);
+    const map = page.locator('.maplibregl-map');
+    await expect(map).toHaveAttribute('data-section', area);
+    const note = page.locator(`#${section} button`).first();
+    await note.click();
+    const activePin = map.locator('[aria-label^="Travel note:"][aria-pressed=true]');
+    await expect(activePin).toHaveCount(1);
+    await expect(note).toHaveAttribute('aria-pressed', 'true');
+    await page.mouse.move(1020, 420);
+    await page.mouse.wheel(0, 45);
+    await expect(note).toHaveAttribute('aria-pressed', 'false');
+    await expect(activePin).toHaveCount(0);
+    await expect(page.getByLabel('Selected location')).toHaveCount(0);
+    await expect(map).toHaveAttribute('data-section', area);
+    await page.goto(`/thoughts/${city}#${next}`);
+    await expect(map).toHaveAttribute('data-section', await page.locator('#' + next).getAttribute('data-map-area'));
+  });
+}
+
+test('the old Beijing map opens the post and its field notes select the matching pin and text', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route('https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json', route => route.fulfill({
+    json: { version: 8, sources: {}, layers: [{ id: 'background', type: 'background' }] },
+  }));
+  await page.goto('/thoughts/beijing/map');
+  await expect(page).toHaveURL('/thoughts/beijing');
+  await expect(page.locator('article h1')).toHaveText(/Beijing travel notes/i);
+  await page.getByRole('button', { name: 'places', exact: true }).click();
+  const picker = page.getByRole('combobox', { name: /field notes/i });
+  await picker.selectOption('1');
+  await expect(page.getByText(/The imperial seat of the Ming and Qing dynasties\. The travel notes/i)).toBeVisible();
+  await page.getByRole('button', { name: 'back to map' }).click();
+  await expect(picker).toBeHidden();
+  await expect(page.getByRole('button', { name: /Travel note: Forbidden Palace/ })).toHaveAttribute('aria-pressed', 'true');
+  const entry = page.locator('[data-map-location="1"] button').first();
+  await expect(entry).toBeInViewport();
+  // The note enters the viewport before its smooth jump to the reading pane ends.
+  // Wait for that jump before testing a separate manual scroll.
+  await expect.poll(() => entry.evaluate(button => {
+    const rect = button.getBoundingClientRect();
+    const margin = parseFloat(getComputedStyle(button).scrollMarginTop);
+    return Math.abs(rect.top + rect.height / 2 - (innerHeight + margin) / 2);
+  })).toBeLessThan(2);
+  await expect(entry).toHaveAttribute('aria-pressed', 'true');
+  await page.mouse.move(200, 660);
+  await page.mouse.wheel(0, 80);
+  await expect(entry).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.maplibregl-map')).toHaveAttribute('data-section', 'Center');
+});
 
 test('Beijing keeps pins and roads together and links stations in both directions', async ({ page }) => {
   await page.route('https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json', route => route.fulfill({

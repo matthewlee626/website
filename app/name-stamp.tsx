@@ -3,20 +3,15 @@
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { INK_SIZE, makeStencil, printInk } from "./stamp-ink";
+import { tilt, type Impression } from "./stamp-scatter";
 import styles from "./name-stamp.module.css";
-
-type Impression = { id: number; x: number; y: number; angle: number };
 
 // Touch WebKit provides a system tick when a tap toggles a native switch.
 const subscribe = () => () => {};
 const supportsTouchSwitch = () =>
   navigator.maxTouchPoints > 0 && !navigator.vibrate && "switch" in HTMLInputElement.prototype;
 
-function tilt() {
-  return (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 10);
-}
-
-function InkPrint({ stencil }: { stencil: Uint8ClampedArray }) {
+export function InkPrint({ stencil }: { stencil: Uint8ClampedArray }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     if (canvas.current) printInk(canvas.current, stencil);

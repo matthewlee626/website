@@ -3,7 +3,7 @@ export type AreaHighlight = { label: string; center: [number, number]; radiusKm:
 export type MapRoute = { id: string; label: string; name: string; labelPoint: number[]; labelSide?: string; coordinates: number[][] };
 export type RouteGroup = { id: string; name: string; routes: MapRoute[] };
 export type AtlasConfig = {
-  title: string; localTitle: string; language: string; seal: string; sourceUrl: string;
+  title: string; language: string; showPlacePicker?: boolean;
   center: [number, number]; zoom: number; minZoom?: number;
   bounds?: [[number, number], [number, number]]; overviewExcludedAreas?: string[];
   areaGroups?: Record<string, string[]>; areaZoom?: Record<string, number>;
@@ -11,6 +11,6 @@ export type AtlasConfig = {
   routeGroup?: RouteGroup;
   places: Place[];
 };
-export type MapSelectionProps = { embedded?: boolean; area?: string; locationId?: string; onPlaceSelect?: (id: string) => void };
+export type MapSelectionProps = { area?: string; locationId?: string; onPlaceSelect: (id: string) => void };
 export type TravelBlock = { type: 'paragraph' | 'bullet' | 'heading' | 'image'; text: string; level?: number; alt?: string; width?: number; height?: number; children?: TravelBlock[] };
 export type TravelSection = { id: string; title: string; level: number; area?: string; locationId?: string; blocks: TravelBlock[] };

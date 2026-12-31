@@ -1,32 +1,19 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import styles from "./site-header.module.css";
+import { HomeSeal } from "./home-seal";
 
-const labels: Record<string, string> = {
-  "/thoughts/beijing": "beijing",
-  "/thoughts/japan": "japan", "/thoughts/beijing/map": "map", "/library": "library",
-};
-
-/** Home, Thoughts and individual posts have their own navigation. */
-export function SiteHeader() {
-  const pathname = usePathname();
-  if (!pathname || pathname === "/" || /^\/thoughts(?:\/[^/]+)?$/.test(pathname)) return null;
-  const segments = pathname.split("/").filter(Boolean);
-  const crumbs = [
-    { href: "/", label: "home" },
-    ...segments.map((segment, index) => {
-      const href = `/${segments.slice(0, index + 1).join("/")}`;
-      return { href, label: labels[href] || decodeURIComponent(segment).replaceAll("-", " ") };
-    }),
-  ];
-  return <header className={styles.header}>
-    <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-      {crumbs.map((crumb, index) => <span key={crumb.href}>
-        {index > 0 && <span className={styles.separator} aria-hidden="true">/</span>}
-        {index === crumbs.length - 1 ? <span aria-current="page">{crumb.label}</span> : <Link href={crumb.href}>{crumb.label}</Link>}
-      </span>)}
+export function SiteHeader({ post = false }: { post?: boolean }) {
+  return (
+    <nav aria-label={post ? "Post navigation" : "Site navigation"} className="flex items-center justify-between lowercase">
+      <HomeSeal />
+      <Link
+        href={post ? "/thoughts" : "/"}
+        aria-label={post ? undefined : "back to home"}
+        className="flex min-h-11 items-center gap-[7px] text-sm leading-normal text-link underline-offset-4 hover:underline"
+      >
+        {post ? "thoughts" : "home"}
+        <Image src="/arrow-up-right.svg" alt="" width={16} height={16} loading="eager" />
+      </Link>
     </nav>
-  </header>;
+  );
 }

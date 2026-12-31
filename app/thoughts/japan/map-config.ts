@@ -1,8 +1,7 @@
 import type { AtlasConfig } from "@/components/travel/types";
 import places from "./places.json";
 export const japanMap: AtlasConfig = {
-  title: "Japan", localTitle: "日本", language: "ja", seal: "日",
-  sourceUrl: "https://matthewlee626.notion.site/2354ed41d0ff43afb27be7f73140416e",
+  title: "Japan", language: "ja",
   center: [139.73, 35.68], zoom: 11, minZoom: 4,
   areaGroups: { Tokyo: ["Tokyo", "Ginza", "Roppongi", "Shibuya", "Shinjuku", "Ikebukuro", "Ueno", "Ningyocho", "Shimokitazawa", "Tsukishima"] },
   areaZoom: { Tokyo: 11, Osaka: 12, Kyoto: 12, Hakone: 11, Yokohama: 12, Kamakura: 12 },

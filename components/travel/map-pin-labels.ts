@@ -65,6 +65,8 @@ export function placePinLabels(map: Map, areas: string[]) {
       `.${styles.routeLabel}, .${styles.pinLabel}:not(.${styles.placeLabel}), .maplibregl-ctrl`
     );
     const text: Box[] = Array.from(obstacles, el => el.getBoundingClientRect()).filter(box => box.width && overlaps(box, viewport));
+    const picker = container.parentElement?.querySelector(`.${styles.pickerButton}`);
+    if (picker) text.push(picker.getBoundingClientRect());
     const pins = labels.map(label => {
       const pin = label.parentElement!.getBoundingClientRect();
       const priority = areas.includes(label.dataset.area!);

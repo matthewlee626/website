@@ -1,7 +1,8 @@
-export default function Custom404() {
-  return (
-    <div className={`flex justify-center items-center w-full p-8 min-h-[calc(100dvh-64px)] font-sans`}>
-      <p>A dead end!</p>
-    </div>
-  );
+import { sealSrc } from "@/lib/seal-src";
+import { StampBurst } from "./stamp-burst";
+
+export const metadata = { title: "404 · Matthew Lee" };
+
+export default function NotFound() {
+  return <StampBurst src={sealSrc} />;
 }

@@ -1,8 +1,9 @@
 .page {
   --book-scale: 1;
   position: relative;
-  height: calc(100svh - var(--library-top));
-  min-height: 510px;
+  flex: 1;
+  margin-top: 32px;
+  min-height: 478px;
   overflow: hidden;
   background: var(--color-canvas);
   color: var(--color-text);
@@ -11,7 +12,7 @@
 
 .stage {
   position: absolute;
-  inset: 40px 0 165px;
+  inset: 40px 0 116px;
   perspective: 1800px;
   cursor: grab;
   touch-action: none;
@@ -23,7 +24,8 @@
 .book {
   --depth: calc(var(--thickness) * var(--book-scale));
   position: absolute;
-  top: 65%;
+  /* Cap the upward travel of tall covers before they reach the search bar. */
+  top: max(65%, calc((var(--height) - var(--y)) * var(--book-scale) - 16px));
   left: 50%;
   width: calc(var(--width) * var(--book-scale));
   height: calc(var(--height) * var(--book-scale));
@@ -102,9 +104,13 @@
 .footer button:disabled { opacity: .3; cursor: default; }
 .footer :focus-visible { outline: 2px solid var(--color-text); outline-offset: 4px; }
 
+@media (min-width: 701px) and (max-height: 820px) {
+  .page { --book-scale: .82; }
+}
+
 @media (max-width: 700px) {
-  .page { --book-scale: .75; min-height: 520px; }
-  .stage { inset: 28px 0 180px; }
+  .page { --book-scale: .75; margin-top: 20px; min-height: 500px; }
+  .stage { inset: 28px 0 160px; }
   .footer { bottom: 24px; }
 }
 

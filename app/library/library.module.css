@@ -1,18 +1,30 @@
 .library {
-  --library-top: 188px;
+  --page-gutter: clamp(24px, 4vw, 58px);
+  --content-width: min(1100px, 100% - 2 * var(--page-gutter));
+  --toolbar-height: 128px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+.navigation {
+  width: var(--content-width);
+  margin-inline: auto;
+  padding-block: 32px 8px;
+}
+@media (min-width: 40rem) {
+  .navigation { padding-bottom: 16px; }
 }
 .toolbar {
   position: sticky;
-  top: 64px;
+  top: 0;
   z-index: 30;
-  width: min(1100px, 100% - 2 * var(--page-gutter));
-  height: calc(var(--library-top) - 64px);
+  width: var(--content-width);
   margin-inline: auto;
-  padding-block: 24px 12px;
+  padding-block: 16px 12px;
   display: grid;
   grid-template-columns: 1fr auto;
-  grid-template-rows: 36px 44px;
-  row-gap: 8px;
+  grid-template-rows: 44px 44px;
+  row-gap: 12px;
   align-items: center;
   background: var(--color-canvas);
 }
@@ -30,10 +42,10 @@
 .search input::placeholder { color: var(--color-text-muted); }
 .search button { padding: 10px; margin-right: -8px; }
 .table tbody tr:hover, .table tbody tr:focus-within { background: #ffffff10; }
-.catalog { width: min(1100px, 100% - 2 * var(--page-gutter)); margin: 0 auto; padding-bottom: 60px; }
+.catalog { width: var(--content-width); margin: 0 auto; padding-bottom: 60px; }
 .table { width: 100%; table-layout: fixed; text-align: left; border-collapse: collapse; }
 .table tr { border-bottom: 1px solid var(--color-rule-subtle); position: relative; }
-.table th { font-weight: normal; position: sticky; top: var(--library-top); background: var(--color-canvas); z-index: 2; }
+.table th { font-weight: normal; position: sticky; top: var(--toolbar-height); background: var(--color-canvas); z-index: 2; }
 .table th button { gap: 6px; height: 44px; }
 .table th button:hover, .table th:not([aria-sort=none]) { color: white; }
 .table th:first-child { width: 68px; }
@@ -53,8 +65,8 @@
 .empty { padding: 15vh 0; text-align: center; }
 .empty button { color: var(--color-link); text-decoration: underline; margin-top: 8px; }
 @media (max-width: 600px) {
-  .library { --library-top: 234px; }
-  .toolbar { grid-template-rows: 36px 44px 38px; }
+  .library { --toolbar-height: 178px; }
+  .toolbar { grid-template-rows: 44px 44px 38px; }
   .search { grid-column: 1 / -1; width: 100%; }
   .table th:first-child { width: 46px; }
   .table .thumb { height: 38px; max-width: 36px; margin: 0; }
