@@ -2,3 +2,10 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+
+# Next's ESLint preset adapts the legacy rule context for ESLint 10.
+# Only accept the plugin versions exercised by scripts/test-ui.mjs.
+overrides:
+  "eslint-plugin-import@2.32.0>eslint:peer": "10.17.0"
+  "eslint-plugin-jsx-a11y@6.10.2>eslint:peer": "10.17.0"
+  "eslint-plugin-react@7.37.5>eslint:peer": "10.17.0"

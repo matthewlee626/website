@@ -33,3 +33,14 @@ test('lint catches shared component overrides while allowing layout and third-pa
   const errors = result.messages.filter(message => message.ruleId === 'ui/no-style-overrides');
   assert.deepEqual(errors.map(error => error.line), [8, 9]);
 });
+
+test('the Next preset runs import, React and accessibility rules on ESLint 10', async () => {
+  const [result] = await new ESLint().lintText(
+    'export default () => <div role="checkbox">{[1].map(n => <i>{n}</i>)}</div>',
+    { filePath: 'app/example.tsx' },
+  );
+  const rules = result.messages.map(message => message.ruleId);
+  for (const rule of ['import/no-anonymous-default-export', 'react/jsx-key', 'jsx-a11y/role-has-required-aria-props']) {
+    assert.ok(rules.includes(rule), `Expected a diagnostic from ${rule}`);
+  }
+});
