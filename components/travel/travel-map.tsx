@@ -63,6 +63,11 @@ export default function TravelMap({ config, area = "", locationId = "", onPlaceS
       return;
     }
     map.current = instance;
+    // Pins and road labels change position throughout each camera transition.
+    const updateBusy = () => instance.getContainer().setAttribute("aria-busy", String(instance.isMoving()));
+    updateBusy();
+    instance.on("movestart", updateBusy);
+    instance.on("moveend", updateBusy);
     if (routeGroup) {
       const updatePinSize = () => {
         const zoom = instance.getZoom();

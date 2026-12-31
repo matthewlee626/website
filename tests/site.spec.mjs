@@ -323,6 +323,7 @@ for (const city of ['beijing', 'japan']) {
     await expect(link).toHaveCount(0);
     await expect(activePin).toHaveCount(0);
     await expect(place).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.maplibregl-map')).toHaveAttribute('aria-busy', 'false');
     await pin.click();
     await expect(place).toHaveAttribute('aria-pressed', 'true');
     await expect(place).toBeInViewport();
@@ -408,16 +409,21 @@ test('Beijing keeps pins and roads together and links stations in both direction
   await page.getByRole('button', { name: 'Dongzhimen (东直门)', exact: true }).click();
   await expect(dongzhimen).toHaveAttribute('aria-pressed', 'true');
   await expect(roads).toHaveCount(5);
+  await expect(map).toHaveAttribute('aria-busy', 'false');
   await caoqiao.click();
   await expect(page.getByRole('button', { name: 'Caoqiao (草桥)', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(dongzhimen).toBeInViewport();
   await expect(caoqiao).toHaveAttribute('aria-pressed', 'true');
+  await expect(map).toHaveAttribute('aria-busy', 'false');
   await page.getByRole('button', { name: 'Show 4th Ring Road' }).click();
   const fourth = map.getByRole('button', { name: '4th Ring Road', exact: true });
   await expect(fourth).toHaveAttribute('aria-pressed', 'true');
   await expect(caoqiao).toHaveAttribute('aria-pressed', 'false');
+  // The button is pressed as soon as the road is selected, before it stops moving.
+  await expect(map).toHaveAttribute('aria-busy', 'false');
   await fourth.click();
   await expect(map).toHaveAttribute('data-routes', 'ring-roads');
+  await expect(map).toHaveAttribute('aria-busy', 'false');
   await map.getByRole('button', { name: '2nd Ring Road', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Show 2nd Ring Road' })).toHaveAttribute('aria-pressed', 'true');
   await page.keyboard.press('Escape');

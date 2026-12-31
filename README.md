@@ -4,7 +4,7 @@ Uhh, I made my website? It uses Next.js and Tailwind. There's not too much of a 
 
 ## Run it locally
 
-Use Node.js 24 and pnpm 12.31.0. If you use nvm, `nvm use` picks up the right Node version from `.nvmrc`.
+Use Node.js 26 and pnpm 12.31.0. If you use nvm, `nvm use` picks up the right Node version from `.nvmrc`.
 
 ```sh
 npm install --global pnpm@12.31.0
